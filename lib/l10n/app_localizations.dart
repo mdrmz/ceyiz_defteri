@@ -139,7 +139,7 @@ abstract class AppLocalizations {
   /// No description provided for @budgetEmpty.
   ///
   /// In tr, this message translates to:
-  /// **'Bütçe özeti burada görünecek.'**
+  /// **'Eşya ekledikçe kategori özetleri burada görünecek.'**
   String get budgetEmpty;
 
   /// No description provided for @sharingEmpty.
@@ -399,6 +399,174 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Geçerli bir tutar girin, örneğin 1.250,50.'**
   String get validationPrice;
+
+  /// No description provided for @actionConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla'**
+  String get actionConfirm;
+
+  /// No description provided for @itemStatusLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durum'**
+  String get itemStatusLabel;
+
+  /// No description provided for @statusPlanned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınacak'**
+  String get statusPlanned;
+
+  /// No description provided for @statusBought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alındı'**
+  String get statusBought;
+
+  /// No description provided for @itemMarkBought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alındı olarak işaretle'**
+  String get itemMarkBought;
+
+  /// No description provided for @itemMarkPlanned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınacaklara geri al'**
+  String get itemMarkPlanned;
+
+  /// No description provided for @markBoughtTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{name}\" alındı'**
+  String markBoughtTitle(String name);
+
+  /// No description provided for @markBoughtHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödediğiniz tutarı girin. Bilmiyorsanız boş bırakabilirsiniz.'**
+  String get markBoughtHint;
+
+  /// No description provided for @itemMarkedBought.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{name}\" alındı olarak işaretlendi.'**
+  String itemMarkedBought(String name);
+
+  /// No description provided for @itemMarkedPlanned.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{name}\" alınacaklara geri alındı.'**
+  String itemMarkedPlanned(String name);
+
+  /// No description provided for @itemsEmptyForFilter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu filtreye uyan eşya yok.'**
+  String get itemsEmptyForFilter;
+
+  /// No description provided for @budgetTotalLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam bütçe'**
+  String get budgetTotalLabel;
+
+  /// No description provided for @budgetNotSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütçe belirlenmedi'**
+  String get budgetNotSet;
+
+  /// No description provided for @budgetSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütçe belirle'**
+  String get budgetSet;
+
+  /// No description provided for @budgetEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütçeyi düzenle'**
+  String get budgetEdit;
+
+  /// No description provided for @budgetAmountHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'0 girerseniz bütçe kaldırılır.'**
+  String get budgetAmountHint;
+
+  /// No description provided for @budgetSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütçe kaydedildi.'**
+  String get budgetSaved;
+
+  /// No description provided for @budgetSpentLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harcanan'**
+  String get budgetSpentLabel;
+
+  /// No description provided for @budgetRemainingLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan'**
+  String get budgetRemainingLabel;
+
+  /// No description provided for @budgetOverLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aşılan'**
+  String get budgetOverLabel;
+
+  /// No description provided for @budgetPlannedLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlanan toplam'**
+  String get budgetPlannedLabel;
+
+  /// No description provided for @budgetPlannedRemainingLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınacakların tutarı'**
+  String get budgetPlannedRemainingLabel;
+
+  /// No description provided for @budgetExpectedLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmini toplam'**
+  String get budgetExpectedLabel;
+
+  /// No description provided for @budgetOverWarning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütçeyi {amount} aştınız.'**
+  String budgetOverWarning(String amount);
+
+  /// No description provided for @budgetExpectedOverWarning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınacaklarla birlikte bütçe {amount} aşılacak.'**
+  String budgetExpectedOverWarning(String amount);
+
+  /// No description provided for @budgetByCategory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategorilere göre'**
+  String get budgetByCategory;
+
+  /// No description provided for @budgetBoughtCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{bought}/{total} alındı'**
+  String budgetBoughtCount(int bought, int total);
+
+  /// No description provided for @budgetCategoryAmounts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödenen {spent} · Planlanan {planned}'**
+  String budgetCategoryAmounts(String spent, String planned);
 }
 
 class _AppLocalizationsDelegate

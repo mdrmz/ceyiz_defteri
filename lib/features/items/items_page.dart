@@ -11,6 +11,10 @@ import '../../data/models/item.dart';
 import '../../data/models/item_category.dart';
 import '../../data/repository/providers.dart';
 import '../../l10n/app_localizations.dart';
+import 'mark_bought.dart';
+
+/// Which items the list shows by purchase status.
+enum StatusFilter { all, planned, bought }
 
 class ItemsPage extends ConsumerStatefulWidget {
   const ItemsPage({super.key});
@@ -22,6 +26,8 @@ class ItemsPage extends ConsumerStatefulWidget {
 class _ItemsPageState extends ConsumerState<ItemsPage> {
   /// Selected category filter; null shows every category.
   String? _categoryFilter;
+
+  StatusFilter _statusFilter = StatusFilter.all;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +64,11 @@ class _ItemsPageState extends ConsumerState<ItemsPage> {
                 ? EmptyState(icon: Icons.checklist, message: l10n.itemsEmpty)
                 : Column(
                     children: [
+                      _StatusFilterBar(
+                        selected: _statusFilter,
+                        onSelected: (value) =>
+                            setState(() => _statusFilter = value),
+                      ),
                       _CategoryFilterBar(
                         categories: categories,
                         selected: filter,
@@ -70,13 +81,59 @@ class _ItemsPageState extends ConsumerState<ItemsPage> {
                             for (final c in categories)
                               if (filter == null || c.id == filter) c,
                           ],
-                          items: items,
+                          items: [
+                            for (final item in items)
+                              if (_matchesStatus(item)) item,
+                          ],
+                          emptyMessage:
+                              filter == null &&
+                                  _statusFilter == StatusFilter.all
+                              ? l10n.itemsEmpty
+                              : l10n.itemsEmptyForFilter,
                         ),
                       ),
                     ],
                   ),
           );
         },
+      ),
+    );
+  }
+
+  bool _matchesStatus(Item item) => switch (_statusFilter) {
+    StatusFilter.all => true,
+    StatusFilter.planned => item.status == ItemStatus.planned,
+    StatusFilter.bought => item.status == ItemStatus.bought,
+  };
+}
+
+class _StatusFilterBar extends StatelessWidget {
+  const _StatusFilterBar({required this.selected, required this.onSelected});
+
+  final StatusFilter selected;
+  final ValueChanged<StatusFilter> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: SegmentedButton<StatusFilter>(
+        key: const ValueKey('status-filter'),
+        showSelectedIcon: false,
+        segments: [
+          ButtonSegment(value: StatusFilter.all, label: Text(l10n.filterAll)),
+          ButtonSegment(
+            value: StatusFilter.planned,
+            label: Text(l10n.statusPlanned),
+          ),
+          ButtonSegment(
+            value: StatusFilter.bought,
+            label: Text(l10n.statusBought),
+          ),
+        ],
+        selected: {selected},
+        onSelectionChanged: (values) => onSelected(values.single),
       ),
     );
   }
@@ -127,14 +184,18 @@ class _CategoryFilterBar extends StatelessWidget {
 }
 
 class _GroupedItemList extends StatelessWidget {
-  const _GroupedItemList({required this.categories, required this.items});
+  const _GroupedItemList({
+    required this.categories,
+    required this.items,
+    required this.emptyMessage,
+  });
 
   final List<ItemCategory> categories;
   final List<Item> items;
+  final String emptyMessage;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final byCategory = <String, List<Item>>{};
     for (final item in items) {
@@ -145,7 +206,7 @@ class _GroupedItemList extends StatelessWidget {
         if (byCategory[c.id] case final groupItems?) (c, groupItems),
     ];
     if (groups.isEmpty) {
-      return EmptyState(icon: Icons.checklist, message: l10n.itemsEmpty);
+      return EmptyState(icon: Icons.checklist, message: emptyMessage);
     }
 
     return ListView(
@@ -178,17 +239,33 @@ class _GroupedItemList extends StatelessWidget {
   }
 }
 
-class _ItemTile extends StatelessWidget {
+class _ItemTile extends ConsumerWidget {
   const _ItemTile({required this.item});
 
   final Item item;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final price = item.paidPrice ?? item.plannedPrice;
+    final theme = Theme.of(context);
+    final bought = item.status == ItemStatus.bought;
+    final price = bought ? item.paidPrice : item.plannedPrice;
     return ListTile(
-      title: Text(item.name),
+      leading: Checkbox(
+        key: ValueKey('item-bought-${item.id}'),
+        value: bought,
+        semanticLabel: bought ? l10n.itemMarkPlanned : l10n.itemMarkBought,
+        onChanged: (_) => toggleItemBought(context, ref, item),
+      ),
+      title: Text(
+        item.name,
+        style: bought
+            ? TextStyle(
+                decoration: TextDecoration.lineThrough,
+                color: theme.colorScheme.onSurfaceVariant,
+              )
+            : null,
+      ),
       subtitle: Text(l10n.itemQuantityValue(item.quantity)),
       trailing: Text(price == null ? l10n.itemNoPrice : formatKurus(price)),
       onTap: () => context.push(AppRoutes.itemDetail(item.id)),

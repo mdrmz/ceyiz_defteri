@@ -13,6 +13,13 @@ abstract interface class ItemRepository {
 
   Future<void> updateItem(String id, ItemInput input);
 
+  /// Marks the item as bought for [paidPrice] kuruş (null when unknown).
+  Future<void> markBought(String id, {required int? paidPrice});
+
+  /// Moves the item back to the shopping list. The paid price is kept so
+  /// it is prefilled if the item is marked bought again.
+  Future<void> markPlanned(String id);
+
   /// Soft deletes the item.
   Future<void> deleteItem(String id);
 }

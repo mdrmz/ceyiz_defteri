@@ -11,6 +11,7 @@ import '../../core/widgets/empty_state.dart';
 import '../../data/models/item.dart';
 import '../../data/repository/providers.dart';
 import '../../l10n/app_localizations.dart';
+import 'mark_bought.dart';
 
 class ItemDetailPage extends ConsumerWidget {
   const ItemDetailPage({super.key, required this.itemId});
@@ -79,6 +80,8 @@ class _ItemDetails extends ConsumerWidget {
     final categories = ref.watch(categoriesProvider).value ?? const [];
     final category = categories.where((c) => c.id == item.categoryId);
 
+    final bought = item.status == ItemStatus.bought;
+
     String price(int? kurus) =>
         kurus == null ? l10n.itemNoPrice : formatKurus(kurus);
 
@@ -89,12 +92,36 @@ class _ItemDetails extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: Text(item.name, style: theme.textTheme.headlineSmall),
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: bought
+              ? OutlinedButton.icon(
+                  key: const ValueKey('item-toggle-bought'),
+                  icon: const Icon(Icons.undo),
+                  label: Text(l10n.itemMarkPlanned),
+                  onPressed: () => toggleItemBought(context, ref, item),
+                )
+              : FilledButton.icon(
+                  key: const ValueKey('item-toggle-bought'),
+                  icon: const Icon(Icons.check),
+                  label: Text(l10n.itemMarkBought),
+                  onPressed: () => toggleItemBought(context, ref, item),
+                ),
+        ),
         if (category.isNotEmpty)
           ListTile(
             leading: Icon(CategoryIcons.resolve(category.first.icon)),
             title: Text(category.first.name),
             subtitle: Text(l10n.itemCategoryLabel),
           ),
+        ListTile(
+          leading: Icon(
+            bought ? Icons.check_circle : Icons.radio_button_unchecked,
+            color: bought ? theme.colorScheme.primary : null,
+          ),
+          title: Text(bought ? l10n.statusBought : l10n.statusPlanned),
+          subtitle: Text(l10n.itemStatusLabel),
+        ),
         ListTile(
           leading: const Icon(Icons.numbers),
           title: Text(l10n.itemQuantityValue(item.quantity)),

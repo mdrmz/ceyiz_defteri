@@ -1,0 +1,175 @@
+import 'package:ceyiz_defteri/data/drift/app_database.dart';
+import 'package:ceyiz_defteri/data/models/item.dart';
+import 'package:ceyiz_defteri/data/repository/drift_category_repository.dart';
+import 'package:ceyiz_defteri/data/repository/drift_item_repository.dart';
+import 'package:ceyiz_defteri/data/repository/drift_space_repository.dart';
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  late AppDatabase db;
+  late DriftSpaceRepository spaces;
+  late DriftCategoryRepository categories;
+  late DriftItemRepository items;
+
+  setUp(() {
+    db = AppDatabase(NativeDatabase.memory());
+    spaces = DriftSpaceRepository(db);
+    categories = DriftCategoryRepository(db);
+    items = DriftItemRepository(db);
+  });
+
+  tearDown(() => db.close());
+
+  Future<String> localSpace() => spaces.ensureLocalSpace(
+    name: 'Çeyizim',
+    seeds: [
+      (name: 'Mutfak', icon: 'kitchen'),
+      (name: 'Banyo', icon: 'bathtub'),
+    ],
+  );
+
+  group('SpaceRepository', () {
+    test('creates the local space once, with seeded categories', () async {
+      final first = await localSpace();
+      final second = await localSpace();
+
+      expect(second, first);
+      expect(await db.select(db.spaces).get(), hasLength(1));
+      final seeded = await categories.watchCategories(first).first;
+      expect(seeded.map((c) => c.name), ['Mutfak', 'Banyo']);
+      expect(seeded.map((c) => c.sortOrder), [0, 1]);
+    });
+  });
+
+  group('CategoryRepository', () {
+    test('create appends to the end and trims the name', () async {
+      final spaceId = await localSpace();
+      final created = await categories.createCategory(
+        spaceId: spaceId,
+        name: '  Salon ',
+        icon: 'weekend',
+      );
+
+      expect(created.name, 'Salon');
+      expect(created.sortOrder, 2);
+      final all = await categories.watchCategories(spaceId).first;
+      expect(all.last.id, created.id);
+    });
+
+    test('update changes name, icon and updatedAt', () async {
+      final spaceId = await localSpace();
+      final before = (await categories.watchCategories(spaceId).first).first;
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+
+      await categories.updateCategory(before.id, name: 'Kiler', icon: 'dining');
+
+      final after = (await categories.watchCategories(spaceId).first).first;
+      expect(after.name, 'Kiler');
+      expect(after.icon, 'dining');
+      expect(after.updatedAt.isAfter(before.updatedAt), isTrue);
+    });
+
+    test('reorder saves the new order', () async {
+      final spaceId = await localSpace();
+      final ids = (await categories.watchCategories(spaceId).first)
+          .map((c) => c.id)
+          .toList();
+
+      await categories.reorderCategories(ids.reversed.toList());
+
+      final reordered = await categories.watchCategories(spaceId).first;
+      expect(reordered.map((c) => c.name), ['Banyo', 'Mutfak']);
+    });
+
+    test('delete soft deletes the category and its items', () async {
+      final spaceId = await localSpace();
+      final all = await categories.watchCategories(spaceId).first;
+      final kitchen = all.first;
+      final bath = all.last;
+      await items.createItem(
+        spaceId,
+        ItemInput(categoryId: kitchen.id, name: 'Tencere'),
+      );
+      await items.createItem(
+        spaceId,
+        ItemInput(categoryId: bath.id, name: 'Havlu'),
+      );
+
+      await categories.deleteCategory(kitchen.id);
+
+      final remaining = await categories.watchCategories(spaceId).first;
+      expect(remaining.map((c) => c.id), [bath.id]);
+      final remainingItems = await items.watchItems(spaceId).first;
+      expect(remainingItems.map((i) => i.name), ['Havlu']);
+
+      final rows = await db.select(db.items).get();
+      expect(rows, hasLength(2), reason: 'rows are kept for sync');
+      final deletedCategory = await (db.select(
+        db.categories,
+      )..where((c) => c.id.equals(kitchen.id))).getSingle();
+      expect(deletedCategory.isDeleted, isTrue);
+    });
+  });
+
+  group('ItemRepository', () {
+    test('create, update and delete an item', () async {
+      final spaceId = await localSpace();
+      final cats = await categories.watchCategories(spaceId).first;
+
+      final created = await items.createItem(
+        spaceId,
+        ItemInput(
+          categoryId: cats.first.id,
+          name: ' Çaydanlık ',
+          quantity: 2,
+          plannedPrice: 75000,
+          note: '   ',
+        ),
+      );
+      expect(created.name, 'Çaydanlık');
+      expect(created.quantity, 2);
+      expect(created.plannedPrice, 75000);
+      expect(created.paidPrice, isNull);
+      expect(created.note, isNull);
+      expect(created.status, ItemStatus.planned);
+
+      await items.updateItem(
+        created.id,
+        ItemInput(
+          categoryId: cats.last.id,
+          name: 'Çelik çaydanlık',
+          quantity: 1,
+          plannedPrice: 80000,
+          paidPrice: 72000,
+          note: 'İndirimde',
+        ),
+      );
+      final updated = await items.watchItem(created.id).first;
+      expect(updated, isNotNull);
+      expect(updated!.name, 'Çelik çaydanlık');
+      expect(updated.categoryId, cats.last.id);
+      expect(updated.paidPrice, 72000);
+      expect(updated.note, 'İndirimde');
+      expect(updated.createdAt, created.createdAt);
+
+      await items.deleteItem(created.id);
+      expect(await items.watchItem(created.id).first, isNull);
+      expect(await items.watchItems(spaceId).first, isEmpty);
+    });
+
+    test('watchItems emits when items change', () async {
+      final spaceId = await localSpace();
+      final cats = await categories.watchCategories(spaceId).first;
+
+      final emitted = items.watchItems(spaceId).map((list) => list.length);
+      final expectation = expectLater(emitted, emitsInOrder([0, 1]));
+      await Future<void>.delayed(Duration.zero);
+      await items.createItem(
+        spaceId,
+        ItemInput(categoryId: cats.first.id, name: 'Kaşık seti'),
+      );
+      await expectation;
+    });
+  });
+}

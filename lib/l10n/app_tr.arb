@@ -5,9 +5,95 @@
   "navCategories": "Kategoriler",
   "navBudget": "Bütçe",
   "navSharing": "Paylaşım",
-  "itemsEmpty": "Henüz eşya eklemediniz.",
-  "categoriesEmpty": "Henüz kategori yok.",
+  "itemsEmpty": "Henüz eşya eklemediniz. + ile ilk eşyanızı ekleyin.",
+  "categoriesEmpty": "Henüz kategori yok. + ile kategori ekleyin.",
   "budgetEmpty": "Bütçe özeti burada görünecek.",
   "sharingEmpty": "Eşinizle veya ailenizle ortak kullanım yakında.",
-  "itemDetailTitle": "Eşya detayı"
+  "itemDetailTitle": "Eşya detayı",
+  "localSpaceName": "Çeyizim",
+  "seedCategoryKitchen": "Mutfak",
+  "seedCategoryBedroom": "Yatak Odası",
+  "seedCategoryBathroom": "Banyo",
+  "seedCategoryLivingRoom": "Salon",
+  "seedCategoryElectronics": "Elektronik",
+  "seedCategoryTextile": "Tekstil",
+  "actionSave": "Kaydet",
+  "actionCancel": "Vazgeç",
+  "actionDelete": "Sil",
+  "actionEdit": "Düzenle",
+  "loadError": "Veriler yüklenemedi.",
+  "categoryAdd": "Kategori ekle",
+  "categoryEdit": "Kategoriyi düzenle",
+  "categoryNameLabel": "Kategori adı",
+  "categoryIconLabel": "Simge",
+  "categoryItemCount": "{count, plural, =0{Eşya yok} other{{count} eşya}}",
+  "@categoryItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryDeleteTitle": "Kategori silinsin mi?",
+  "categoryDeleteMessage": "\"{name}\" silinecek.",
+  "@categoryDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryDeleteWithItemsMessage": "\"{name}\" ve içindeki {count, plural, other{{count} eşya}} silinecek.",
+  "@categoryDeleteWithItemsMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryDeleted": "Kategori silindi.",
+  "itemAdd": "Eşya ekle",
+  "itemEdit": "Eşyayı düzenle",
+  "itemNameLabel": "Eşya adı",
+  "itemCategoryLabel": "Kategori",
+  "itemQuantityLabel": "Adet",
+  "itemPlannedPriceLabel": "Planlanan fiyat (₺)",
+  "itemPaidPriceLabel": "Ödenen fiyat (₺)",
+  "itemNoteLabel": "Not",
+  "itemNotFound": "Bu eşya bulunamadı.",
+  "itemDeleteTitle": "Eşya silinsin mi?",
+  "itemDeleteMessage": "\"{name}\" silinecek.",
+  "@itemDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itemDeleted": "Eşya silindi.",
+  "itemQuantityValue": "{count} adet",
+  "@itemQuantityValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemNoPrice": "Fiyat yok",
+  "itemsNeedCategory": "Eşya eklemek için önce bir kategori oluşturun.",
+  "filterAll": "Tümü",
+  "validationRequired": "Bu alan zorunlu.",
+  "validationTooLong": "En fazla {max} karakter olabilir.",
+  "@validationTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "validationQuantity": "Adet 1 veya daha büyük bir tam sayı olmalı.",
+  "validationPrice": "Geçerli bir tutar girin, örneğin 1.250,50."
 }

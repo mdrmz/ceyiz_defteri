@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../features/budget/budget_page.dart';
 import '../../features/categories/categories_page.dart';
 import '../../features/items/item_detail_page.dart';
+import '../../features/items/item_form_page.dart';
 import '../../features/items/items_page.dart';
 import '../../features/sharing/sharing_page.dart';
 import '../widgets/app_shell.dart';
@@ -14,11 +16,23 @@ abstract final class AppRoutes {
   static const budget = '/budget';
   static const sharing = '/sharing';
 
+  static const newItem = '$items/new';
+
+  static String newItemIn(String? categoryId) => categoryId == null
+      ? newItem
+      : Uri(
+          path: newItem,
+          queryParameters: {'category': categoryId},
+        ).toString();
   static String itemDetail(String id) => '$items/$id';
+  static String editItem(String id) => '$items/$id/edit';
 }
+
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
+    navigatorKey: _rootNavigatorKey,
     initialLocation: AppRoutes.items,
     routes: [
       StatefulShellRoute.indexedStack(
@@ -31,10 +45,26 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.items,
                 builder: (context, state) => const ItemsPage(),
                 routes: [
+                  // Declared before ':id' so "new" is not read as an id.
+                  GoRoute(
+                    path: 'new',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (context, state) => ItemFormPage(
+                      initialCategoryId: state.uri.queryParameters['category'],
+                    ),
+                  ),
                   GoRoute(
                     path: ':id',
                     builder: (context, state) =>
                         ItemDetailPage(itemId: state.pathParameters['id']!),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        parentNavigatorKey: _rootNavigatorKey,
+                        builder: (context, state) =>
+                            ItemFormPage(itemId: state.pathParameters['id']),
+                      ),
+                    ],
                   ),
                 ],
               ),

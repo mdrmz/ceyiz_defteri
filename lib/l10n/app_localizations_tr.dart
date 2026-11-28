@@ -25,10 +25,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get navSharing => 'Paylaşım';
 
   @override
-  String get itemsEmpty => 'Henüz eşya eklemediniz.';
+  String get itemsEmpty =>
+      'Henüz eşya eklemediniz. + ile ilk eşyanızı ekleyin.';
 
   @override
-  String get categoriesEmpty => 'Henüz kategori yok.';
+  String get categoriesEmpty => 'Henüz kategori yok. + ile kategori ekleyin.';
 
   @override
   String get budgetEmpty => 'Bütçe özeti burada görünecek.';
@@ -38,4 +39,152 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get itemDetailTitle => 'Eşya detayı';
+
+  @override
+  String get localSpaceName => 'Çeyizim';
+
+  @override
+  String get seedCategoryKitchen => 'Mutfak';
+
+  @override
+  String get seedCategoryBedroom => 'Yatak Odası';
+
+  @override
+  String get seedCategoryBathroom => 'Banyo';
+
+  @override
+  String get seedCategoryLivingRoom => 'Salon';
+
+  @override
+  String get seedCategoryElectronics => 'Elektronik';
+
+  @override
+  String get seedCategoryTextile => 'Tekstil';
+
+  @override
+  String get actionSave => 'Kaydet';
+
+  @override
+  String get actionCancel => 'Vazgeç';
+
+  @override
+  String get actionDelete => 'Sil';
+
+  @override
+  String get actionEdit => 'Düzenle';
+
+  @override
+  String get loadError => 'Veriler yüklenemedi.';
+
+  @override
+  String get categoryAdd => 'Kategori ekle';
+
+  @override
+  String get categoryEdit => 'Kategoriyi düzenle';
+
+  @override
+  String get categoryNameLabel => 'Kategori adı';
+
+  @override
+  String get categoryIconLabel => 'Simge';
+
+  @override
+  String categoryItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşya',
+      zero: 'Eşya yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryDeleteTitle => 'Kategori silinsin mi?';
+
+  @override
+  String categoryDeleteMessage(String name) {
+    return '\"$name\" silinecek.';
+  }
+
+  @override
+  String categoryDeleteWithItemsMessage(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşya',
+    );
+    return '\"$name\" ve içindeki $_temp0 silinecek.';
+  }
+
+  @override
+  String get categoryDeleted => 'Kategori silindi.';
+
+  @override
+  String get itemAdd => 'Eşya ekle';
+
+  @override
+  String get itemEdit => 'Eşyayı düzenle';
+
+  @override
+  String get itemNameLabel => 'Eşya adı';
+
+  @override
+  String get itemCategoryLabel => 'Kategori';
+
+  @override
+  String get itemQuantityLabel => 'Adet';
+
+  @override
+  String get itemPlannedPriceLabel => 'Planlanan fiyat (₺)';
+
+  @override
+  String get itemPaidPriceLabel => 'Ödenen fiyat (₺)';
+
+  @override
+  String get itemNoteLabel => 'Not';
+
+  @override
+  String get itemNotFound => 'Bu eşya bulunamadı.';
+
+  @override
+  String get itemDeleteTitle => 'Eşya silinsin mi?';
+
+  @override
+  String itemDeleteMessage(String name) {
+    return '\"$name\" silinecek.';
+  }
+
+  @override
+  String get itemDeleted => 'Eşya silindi.';
+
+  @override
+  String itemQuantityValue(int count) {
+    return '$count adet';
+  }
+
+  @override
+  String get itemNoPrice => 'Fiyat yok';
+
+  @override
+  String get itemsNeedCategory =>
+      'Eşya eklemek için önce bir kategori oluşturun.';
+
+  @override
+  String get filterAll => 'Tümü';
+
+  @override
+  String get validationRequired => 'Bu alan zorunlu.';
+
+  @override
+  String validationTooLong(int max) {
+    return 'En fazla $max karakter olabilir.';
+  }
+
+  @override
+  String get validationQuantity =>
+      'Adet 1 veya daha büyük bir tam sayı olmalı.';
+
+  @override
+  String get validationPrice => 'Geçerli bir tutar girin, örneğin 1.250,50.';
 }

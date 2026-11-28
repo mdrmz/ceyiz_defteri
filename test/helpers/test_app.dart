@@ -1,0 +1,31 @@
+import 'package:ceyiz_defteri/app.dart';
+import 'package:ceyiz_defteri/data/drift/app_database.dart';
+import 'package:ceyiz_defteri/data/drift/database_provider.dart';
+import 'package:drift/drift.dart';
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Pumps the whole app on an in-memory database and returns the database.
+Future<AppDatabase> pumpTestApp(WidgetTester tester) async {
+  final db = AppDatabase(
+    DatabaseConnection(
+      NativeDatabase.memory(),
+      closeStreamsSynchronously: true,
+    ),
+  );
+  addTearDown(() async {
+    // Unmount the app first so stream subscriptions are cancelled.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await db.close();
+  });
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [appDatabaseProvider.overrideWithValue(db)],
+      child: const CeyizApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return db;
+}

@@ -1,0 +1,13 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Çeyiz Defteri",
+  "navItems": "Eşyalar",
+  "navCategories": "Kategoriler",
+  "navBudget": "Bütçe",
+  "navSharing": "Paylaşım",
+  "itemsEmpty": "Henüz eşya eklemediniz.",
+  "categoriesEmpty": "Henüz kategori yok.",
+  "budgetEmpty": "Bütçe özeti burada görünecek.",
+  "sharingEmpty": "Eşinizle veya ailenizle ortak kullanım yakında.",
+  "itemDetailTitle": "Eşya detayı"
+}

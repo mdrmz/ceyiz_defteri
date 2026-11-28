@@ -87,6 +87,27 @@ class DriftItemRepository implements ItemRepository {
   }
 
   @override
+  Future<void> markBought(String id, {required int? paidPrice}) async {
+    await (_db.update(_db.items)..where((i) => i.id.equals(id))).write(
+      db.ItemsCompanion(
+        status: const Value(ItemStatus.bought),
+        paidPrice: Value(paidPrice),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
+  }
+
+  @override
+  Future<void> markPlanned(String id) async {
+    await (_db.update(_db.items)..where((i) => i.id.equals(id))).write(
+      db.ItemsCompanion(
+        status: const Value(ItemStatus.planned),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
+  }
+
+  @override
   Future<void> deleteItem(String id) async {
     await (_db.update(_db.items)..where((i) => i.id.equals(id))).write(
       db.ItemsCompanion(

@@ -3,9 +3,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../drift/database_provider.dart';
+import '../models/budget_summary.dart';
 import '../models/item.dart';
 import '../models/item_category.dart';
+import 'budget_repository.dart';
 import 'category_repository.dart';
+import 'drift_budget_repository.dart';
 import 'drift_category_repository.dart';
 import 'drift_item_repository.dart';
 import 'drift_space_repository.dart';
@@ -22,6 +25,10 @@ final categoryRepositoryProvider = Provider<CategoryRepository>(
 
 final itemRepositoryProvider = Provider<ItemRepository>(
   (ref) => DriftItemRepository(ref.watch(appDatabaseProvider)),
+);
+
+final budgetRepositoryProvider = Provider<BudgetRepository>(
+  (ref) => DriftBudgetRepository(ref.watch(appDatabaseProvider)),
 );
 
 /// Id of the space the user is working in. Until sign-in (M5) this is the
@@ -66,4 +73,40 @@ final itemCountsProvider = Provider<AsyncValue<Map<String, int>>>((ref) {
     }
     return counts;
   });
+});
+
+/// Total budget of the current space in kuruş; 0 when none is set.
+final totalBudgetProvider = StreamProvider<int>((ref) async* {
+  final spaceId = await ref.watch(currentSpaceIdProvider.future);
+  yield* ref.watch(budgetRepositoryProvider).watchTotalBudget(spaceId);
+});
+
+/// Budget overview of the current space, recomputed when the budget,
+/// categories or items change.
+final budgetSummaryProvider = Provider<AsyncValue<BudgetSummary>>((ref) {
+  final budget = ref.watch(totalBudgetProvider);
+  final categories = ref.watch(categoriesProvider);
+  final items = ref.watch(itemsProvider);
+  return switch ((budget, categories, items)) {
+    (AsyncError(:final error, :final stackTrace), _, _) ||
+    (_, AsyncError(:final error, :final stackTrace), _) ||
+    (
+      _,
+      _,
+      AsyncError(:final error, :final stackTrace),
+    ) => AsyncError(error, stackTrace),
+    (
+      AsyncData(value: final budget),
+      AsyncData(value: final categories),
+      AsyncData(value: final items),
+    ) =>
+      AsyncData(
+        BudgetSummary.from(
+          totalBudget: budget,
+          categories: categories,
+          items: items,
+        ),
+      ),
+    _ => const AsyncLoading(),
+  };
 });

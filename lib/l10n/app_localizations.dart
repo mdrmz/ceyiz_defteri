@@ -127,13 +127,13 @@ abstract class AppLocalizations {
   /// No description provided for @itemsEmpty.
   ///
   /// In tr, this message translates to:
-  /// **'Henüz eşya eklemediniz.'**
+  /// **'Henüz eşya eklemediniz. + ile ilk eşyanızı ekleyin.'**
   String get itemsEmpty;
 
   /// No description provided for @categoriesEmpty.
   ///
   /// In tr, this message translates to:
-  /// **'Henüz kategori yok.'**
+  /// **'Henüz kategori yok. + ile kategori ekleyin.'**
   String get categoriesEmpty;
 
   /// No description provided for @budgetEmpty.
@@ -153,6 +153,252 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Eşya detayı'**
   String get itemDetailTitle;
+
+  /// No description provided for @localSpaceName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çeyizim'**
+  String get localSpaceName;
+
+  /// No description provided for @seedCategoryKitchen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mutfak'**
+  String get seedCategoryKitchen;
+
+  /// No description provided for @seedCategoryBedroom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yatak Odası'**
+  String get seedCategoryBedroom;
+
+  /// No description provided for @seedCategoryBathroom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Banyo'**
+  String get seedCategoryBathroom;
+
+  /// No description provided for @seedCategoryLivingRoom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Salon'**
+  String get seedCategoryLivingRoom;
+
+  /// No description provided for @seedCategoryElectronics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Elektronik'**
+  String get seedCategoryElectronics;
+
+  /// No description provided for @seedCategoryTextile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekstil'**
+  String get seedCategoryTextile;
+
+  /// No description provided for @actionSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get actionSave;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get actionCancel;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get actionDelete;
+
+  /// No description provided for @actionEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get actionEdit;
+
+  /// No description provided for @loadError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veriler yüklenemedi.'**
+  String get loadError;
+
+  /// No description provided for @categoryAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategori ekle'**
+  String get categoryAdd;
+
+  /// No description provided for @categoryEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategoriyi düzenle'**
+  String get categoryEdit;
+
+  /// No description provided for @categoryNameLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategori adı'**
+  String get categoryNameLabel;
+
+  /// No description provided for @categoryIconLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Simge'**
+  String get categoryIconLabel;
+
+  /// No description provided for @categoryItemCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Eşya yok} other{{count} eşya}}'**
+  String categoryItemCount(int count);
+
+  /// No description provided for @categoryDeleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategori silinsin mi?'**
+  String get categoryDeleteTitle;
+
+  /// No description provided for @categoryDeleteMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{name}\" silinecek.'**
+  String categoryDeleteMessage(String name);
+
+  /// No description provided for @categoryDeleteWithItemsMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{name}\" ve içindeki {count, plural, other{{count} eşya}} silinecek.'**
+  String categoryDeleteWithItemsMessage(String name, int count);
+
+  /// No description provided for @categoryDeleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategori silindi.'**
+  String get categoryDeleted;
+
+  /// No description provided for @itemAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşya ekle'**
+  String get itemAdd;
+
+  /// No description provided for @itemEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşyayı düzenle'**
+  String get itemEdit;
+
+  /// No description provided for @itemNameLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşya adı'**
+  String get itemNameLabel;
+
+  /// No description provided for @itemCategoryLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategori'**
+  String get itemCategoryLabel;
+
+  /// No description provided for @itemQuantityLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adet'**
+  String get itemQuantityLabel;
+
+  /// No description provided for @itemPlannedPriceLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlanan fiyat (₺)'**
+  String get itemPlannedPriceLabel;
+
+  /// No description provided for @itemPaidPriceLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödenen fiyat (₺)'**
+  String get itemPaidPriceLabel;
+
+  /// No description provided for @itemNoteLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not'**
+  String get itemNoteLabel;
+
+  /// No description provided for @itemNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu eşya bulunamadı.'**
+  String get itemNotFound;
+
+  /// No description provided for @itemDeleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşya silinsin mi?'**
+  String get itemDeleteTitle;
+
+  /// No description provided for @itemDeleteMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{name}\" silinecek.'**
+  String itemDeleteMessage(String name);
+
+  /// No description provided for @itemDeleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşya silindi.'**
+  String get itemDeleted;
+
+  /// No description provided for @itemQuantityValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} adet'**
+  String itemQuantityValue(int count);
+
+  /// No description provided for @itemNoPrice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat yok'**
+  String get itemNoPrice;
+
+  /// No description provided for @itemsNeedCategory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşya eklemek için önce bir kategori oluşturun.'**
+  String get itemsNeedCategory;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get filterAll;
+
+  /// No description provided for @validationRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu alan zorunlu.'**
+  String get validationRequired;
+
+  /// No description provided for @validationTooLong.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla {max} karakter olabilir.'**
+  String validationTooLong(int max);
+
+  /// No description provided for @validationQuantity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adet 1 veya daha büyük bir tam sayı olmalı.'**
+  String get validationQuantity;
+
+  /// No description provided for @validationPrice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir tutar girin, örneğin 1.250,50.'**
+  String get validationPrice;
 }
 
 class _AppLocalizationsDelegate

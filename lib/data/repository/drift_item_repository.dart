@@ -1,0 +1,98 @@
+import 'package:drift/drift.dart';
+
+import '../../core/utils/id_generator.dart';
+import '../drift/app_database.dart' as db;
+import '../models/item.dart';
+import 'item_repository.dart';
+
+class DriftItemRepository implements ItemRepository {
+  DriftItemRepository(this._db);
+
+  final db.AppDatabase _db;
+
+  static Item _toModel(db.Item row) => Item(
+    id: row.id,
+    spaceId: row.spaceId,
+    categoryId: row.categoryId,
+    name: row.name,
+    quantity: row.quantity,
+    plannedPrice: row.plannedPrice,
+    paidPrice: row.paidPrice,
+    status: row.status,
+    note: row.note,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+  );
+
+  static String? _cleanNote(String? note) {
+    final trimmed = note?.trim();
+    return (trimmed == null || trimmed.isEmpty) ? null : trimmed;
+  }
+
+  @override
+  Stream<List<Item>> watchItems(String spaceId) {
+    final query = _db.select(_db.items)
+      ..where((i) => i.spaceId.equals(spaceId) & i.isDeleted.equals(false))
+      ..orderBy([
+        (i) => OrderingTerm.desc(i.createdAt),
+        (i) => OrderingTerm.asc(i.name),
+      ]);
+    return query.watch().map((rows) => rows.map(_toModel).toList());
+  }
+
+  @override
+  Stream<Item?> watchItem(String id) {
+    final query = _db.select(_db.items)
+      ..where((i) => i.id.equals(id) & i.isDeleted.equals(false));
+    return query.watchSingleOrNull().map(
+      (row) => row == null ? null : _toModel(row),
+    );
+  }
+
+  @override
+  Future<Item> createItem(String spaceId, ItemInput input) async {
+    final now = DateTime.now();
+    final row = await _db
+        .into(_db.items)
+        .insertReturning(
+          db.ItemsCompanion.insert(
+            id: newId(),
+            spaceId: spaceId,
+            categoryId: input.categoryId,
+            name: input.name.trim(),
+            quantity: Value(input.quantity),
+            plannedPrice: Value(input.plannedPrice),
+            paidPrice: Value(input.paidPrice),
+            note: Value(_cleanNote(input.note)),
+            createdAt: Value(now),
+            updatedAt: Value(now),
+          ),
+        );
+    return _toModel(row);
+  }
+
+  @override
+  Future<void> updateItem(String id, ItemInput input) async {
+    await (_db.update(_db.items)..where((i) => i.id.equals(id))).write(
+      db.ItemsCompanion(
+        categoryId: Value(input.categoryId),
+        name: Value(input.name.trim()),
+        quantity: Value(input.quantity),
+        plannedPrice: Value(input.plannedPrice),
+        paidPrice: Value(input.paidPrice),
+        note: Value(_cleanNote(input.note)),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
+  }
+
+  @override
+  Future<void> deleteItem(String id) async {
+    await (_db.update(_db.items)..where((i) => i.id.equals(id))).write(
+      db.ItemsCompanion(
+        isDeleted: const Value(true),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
+  }
+}

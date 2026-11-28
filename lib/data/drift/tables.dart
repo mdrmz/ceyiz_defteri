@@ -1,6 +1,8 @@
 import 'package:drift/drift.dart';
 
-enum ItemStatus { planned, bought }
+import '../models/item_status.dart';
+
+export '../models/item_status.dart';
 
 /// Columns shared by every synced table. `updatedAt` and `isDeleted` let the
 /// sync layer (M5) resolve conflicts and propagate soft deletes.

@@ -32,7 +32,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get categoriesEmpty => 'Henüz kategori yok. + ile kategori ekleyin.';
 
   @override
-  String get budgetEmpty => 'Bütçe özeti burada görünecek.';
+  String get budgetEmpty =>
+      'Eşya ekledikçe kategori özetleri burada görünecek.';
 
   @override
   String get sharingEmpty => 'Eşinizle veya ailenizle ortak kullanım yakında.';
@@ -227,4 +228,63 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get itemsEmptyForFilter => 'Bu filtreye uyan eşya yok.';
+
+  @override
+  String get budgetTotalLabel => 'Toplam bütçe';
+
+  @override
+  String get budgetNotSet => 'Bütçe belirlenmedi';
+
+  @override
+  String get budgetSet => 'Bütçe belirle';
+
+  @override
+  String get budgetEdit => 'Bütçeyi düzenle';
+
+  @override
+  String get budgetAmountHint => '0 girerseniz bütçe kaldırılır.';
+
+  @override
+  String get budgetSaved => 'Bütçe kaydedildi.';
+
+  @override
+  String get budgetSpentLabel => 'Harcanan';
+
+  @override
+  String get budgetRemainingLabel => 'Kalan';
+
+  @override
+  String get budgetOverLabel => 'Aşılan';
+
+  @override
+  String get budgetPlannedLabel => 'Planlanan toplam';
+
+  @override
+  String get budgetPlannedRemainingLabel => 'Alınacakların tutarı';
+
+  @override
+  String get budgetExpectedLabel => 'Tahmini toplam';
+
+  @override
+  String budgetOverWarning(String amount) {
+    return 'Bütçeyi $amount aştınız.';
+  }
+
+  @override
+  String budgetExpectedOverWarning(String amount) {
+    return 'Alınacaklarla birlikte bütçe $amount aşılacak.';
+  }
+
+  @override
+  String get budgetByCategory => 'Kategorilere göre';
+
+  @override
+  String budgetBoughtCount(int bought, int total) {
+    return '$bought/$total alındı';
+  }
+
+  @override
+  String budgetCategoryAmounts(String spent, String planned) {
+    return 'Ödenen $spent · Planlanan $planned';
+  }
 }

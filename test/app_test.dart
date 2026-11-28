@@ -12,7 +12,7 @@ void main() {
 
     await tester.tap(find.text('Bütçe'));
     await tester.pumpAndSettle();
-    expect(find.text('Bütçe özeti burada görünecek.'), findsOneWidget);
+    expect(find.text('Bütçe belirlenmedi'), findsOneWidget);
 
     await tester.tap(find.text('Paylaşım'));
     await tester.pumpAndSettle();

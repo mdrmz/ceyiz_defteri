@@ -1,5 +1,6 @@
 import 'package:ceyiz_defteri/data/drift/app_database.dart';
 import 'package:ceyiz_defteri/data/models/item.dart';
+import 'package:ceyiz_defteri/data/repository/drift_budget_repository.dart';
 import 'package:ceyiz_defteri/data/repository/drift_category_repository.dart';
 import 'package:ceyiz_defteri/data/repository/drift_item_repository.dart';
 import 'package:ceyiz_defteri/data/repository/drift_space_repository.dart';
@@ -11,12 +12,14 @@ void main() {
   late DriftSpaceRepository spaces;
   late DriftCategoryRepository categories;
   late DriftItemRepository items;
+  late DriftBudgetRepository budgets;
 
   setUp(() {
     db = AppDatabase(NativeDatabase.memory());
     spaces = DriftSpaceRepository(db);
     categories = DriftCategoryRepository(db);
     items = DriftItemRepository(db);
+    budgets = DriftBudgetRepository(db);
   });
 
   tearDown(() => db.close());
@@ -170,6 +173,56 @@ void main() {
         ItemInput(categoryId: cats.first.id, name: 'Kaşık seti'),
       );
       await expectation;
+    });
+  });
+
+  group('ItemRepository status', () {
+    test(
+      'markBought sets status and paid price, markPlanned keeps the price',
+      () async {
+        final spaceId = await localSpace();
+        final cats = await categories.watchCategories(spaceId).first;
+        final created = await items.createItem(
+          spaceId,
+          ItemInput(
+            categoryId: cats.first.id,
+            name: 'Ütü',
+            plannedPrice: 150000,
+          ),
+        );
+
+        await items.markBought(created.id, paidPrice: 139900);
+        var item = (await items.watchItem(created.id).first)!;
+        expect(item.status, ItemStatus.bought);
+        expect(item.paidPrice, 139900);
+        expect(item.plannedPrice, 150000);
+        expect(await db.spentInSpace(spaceId), 139900);
+
+        await items.markPlanned(created.id);
+        item = (await items.watchItem(created.id).first)!;
+        expect(item.status, ItemStatus.planned);
+        expect(item.paidPrice, 139900);
+        expect(await db.spentInSpace(spaceId), 0);
+      },
+    );
+  });
+
+  group('BudgetRepository', () {
+    test('is 0 until set, then upserts the total', () async {
+      final spaceId = await localSpace();
+      expect(await budgets.watchTotalBudget(spaceId).first, 0);
+
+      await budgets.setTotalBudget(spaceId, 5000000);
+      expect(await budgets.watchTotalBudget(spaceId).first, 5000000);
+
+      await budgets.setTotalBudget(spaceId, 7500000);
+      expect(await budgets.watchTotalBudget(spaceId).first, 7500000);
+      expect(await db.select(db.budgets).get(), hasLength(1));
+    });
+
+    test('rejects a negative total', () async {
+      final spaceId = await localSpace();
+      expect(() => budgets.setTotalBudget(spaceId, -1), throwsArgumentError);
     });
   });
 }

@@ -7,7 +7,7 @@
   "navSharing": "Paylaşım",
   "itemsEmpty": "Henüz eşya eklemediniz. + ile ilk eşyanızı ekleyin.",
   "categoriesEmpty": "Henüz kategori yok. + ile kategori ekleyin.",
-  "budgetEmpty": "Bütçe özeti burada görünecek.",
+  "budgetEmpty": "Eşya ekledikçe kategori özetleri burada görünecek.",
   "sharingEmpty": "Eşinizle veya ailenizle ortak kullanım yakında.",
   "itemDetailTitle": "Eşya detayı",
   "localSpaceName": "Çeyizim",
@@ -95,5 +95,88 @@
     }
   },
   "validationQuantity": "Adet 1 veya daha büyük bir tam sayı olmalı.",
-  "validationPrice": "Geçerli bir tutar girin, örneğin 1.250,50."
+  "validationPrice": "Geçerli bir tutar girin, örneğin 1.250,50.",
+  "actionConfirm": "Onayla",
+  "itemStatusLabel": "Durum",
+  "statusPlanned": "Alınacak",
+  "statusBought": "Alındı",
+  "itemMarkBought": "Alındı olarak işaretle",
+  "itemMarkPlanned": "Alınacaklara geri al",
+  "markBoughtTitle": "\"{name}\" alındı",
+  "@markBoughtTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "markBoughtHint": "Ödediğiniz tutarı girin. Bilmiyorsanız boş bırakabilirsiniz.",
+  "itemMarkedBought": "\"{name}\" alındı olarak işaretlendi.",
+  "@itemMarkedBought": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itemMarkedPlanned": "\"{name}\" alınacaklara geri alındı.",
+  "@itemMarkedPlanned": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsEmptyForFilter": "Bu filtreye uyan eşya yok.",
+  "budgetTotalLabel": "Toplam bütçe",
+  "budgetNotSet": "Bütçe belirlenmedi",
+  "budgetSet": "Bütçe belirle",
+  "budgetEdit": "Bütçeyi düzenle",
+  "budgetAmountHint": "0 girerseniz bütçe kaldırılır.",
+  "budgetSaved": "Bütçe kaydedildi.",
+  "budgetSpentLabel": "Harcanan",
+  "budgetRemainingLabel": "Kalan",
+  "budgetOverLabel": "Aşılan",
+  "budgetPlannedLabel": "Planlanan toplam",
+  "budgetPlannedRemainingLabel": "Alınacakların tutarı",
+  "budgetExpectedLabel": "Tahmini toplam",
+  "budgetOverWarning": "Bütçeyi {amount} aştınız.",
+  "@budgetOverWarning": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetExpectedOverWarning": "Alınacaklarla birlikte bütçe {amount} aşılacak.",
+  "@budgetExpectedOverWarning": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetByCategory": "Kategorilere göre",
+  "budgetBoughtCount": "{bought}/{total} alındı",
+  "@budgetBoughtCount": {
+    "placeholders": {
+      "bought": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetCategoryAmounts": "Ödenen {spent} · Planlanan {planned}",
+  "@budgetCategoryAmounts": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "planned": {
+        "type": "String"
+      }
+    }
+  }
 }

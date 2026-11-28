@@ -399,6 +399,72 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Geçerli bir tutar girin, örneğin 1.250,50.'**
   String get validationPrice;
+
+  /// No description provided for @actionConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla'**
+  String get actionConfirm;
+
+  /// No description provided for @itemStatusLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durum'**
+  String get itemStatusLabel;
+
+  /// No description provided for @statusPlanned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınacak'**
+  String get statusPlanned;
+
+  /// No description provided for @statusBought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alındı'**
+  String get statusBought;
+
+  /// No description provided for @itemMarkBought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alındı olarak işaretle'**
+  String get itemMarkBought;
+
+  /// No description provided for @itemMarkPlanned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınacaklara geri al'**
+  String get itemMarkPlanned;
+
+  /// No description provided for @markBoughtTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{name}\" alındı'**
+  String markBoughtTitle(String name);
+
+  /// No description provided for @markBoughtHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödediğiniz tutarı girin. Bilmiyorsanız boş bırakabilirsiniz.'**
+  String get markBoughtHint;
+
+  /// No description provided for @itemMarkedBought.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{name}\" alındı olarak işaretlendi.'**
+  String itemMarkedBought(String name);
+
+  /// No description provided for @itemMarkedPlanned.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{name}\" alınacaklara geri alındı.'**
+  String itemMarkedPlanned(String name);
+
+  /// No description provided for @itemsEmptyForFilter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu filtreye uyan eşya yok.'**
+  String get itemsEmptyForFilter;
 }
 
 class _AppLocalizationsDelegate

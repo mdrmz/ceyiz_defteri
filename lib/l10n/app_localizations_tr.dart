@@ -187,4 +187,44 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get validationPrice => 'Geçerli bir tutar girin, örneğin 1.250,50.';
+
+  @override
+  String get actionConfirm => 'Onayla';
+
+  @override
+  String get itemStatusLabel => 'Durum';
+
+  @override
+  String get statusPlanned => 'Alınacak';
+
+  @override
+  String get statusBought => 'Alındı';
+
+  @override
+  String get itemMarkBought => 'Alındı olarak işaretle';
+
+  @override
+  String get itemMarkPlanned => 'Alınacaklara geri al';
+
+  @override
+  String markBoughtTitle(String name) {
+    return '\"$name\" alındı';
+  }
+
+  @override
+  String get markBoughtHint =>
+      'Ödediğiniz tutarı girin. Bilmiyorsanız boş bırakabilirsiniz.';
+
+  @override
+  String itemMarkedBought(String name) {
+    return '\"$name\" alındı olarak işaretlendi.';
+  }
+
+  @override
+  String itemMarkedPlanned(String name) {
+    return '\"$name\" alınacaklara geri alındı.';
+  }
+
+  @override
+  String get itemsEmptyForFilter => 'Bu filtreye uyan eşya yok.';
 }

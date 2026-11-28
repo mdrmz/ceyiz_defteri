@@ -95,5 +95,37 @@
     }
   },
   "validationQuantity": "Adet 1 veya daha büyük bir tam sayı olmalı.",
-  "validationPrice": "Geçerli bir tutar girin, örneğin 1.250,50."
+  "validationPrice": "Geçerli bir tutar girin, örneğin 1.250,50.",
+  "actionConfirm": "Onayla",
+  "itemStatusLabel": "Durum",
+  "statusPlanned": "Alınacak",
+  "statusBought": "Alındı",
+  "itemMarkBought": "Alındı olarak işaretle",
+  "itemMarkPlanned": "Alınacaklara geri al",
+  "markBoughtTitle": "\"{name}\" alındı",
+  "@markBoughtTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "markBoughtHint": "Ödediğiniz tutarı girin. Bilmiyorsanız boş bırakabilirsiniz.",
+  "itemMarkedBought": "\"{name}\" alındı olarak işaretlendi.",
+  "@itemMarkedBought": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itemMarkedPlanned": "\"{name}\" alınacaklara geri alındı.",
+  "@itemMarkedPlanned": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsEmptyForFilter": "Bu filtreye uyan eşya yok."
 }

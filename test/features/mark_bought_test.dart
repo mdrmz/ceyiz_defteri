@@ -1,4 +1,5 @@
 import 'package:ceyiz_defteri/data/drift/app_database.dart';
+import 'package:ceyiz_defteri/core/widgets/ceyiz_components.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,7 +32,7 @@ void main() {
     expect(row.status, ItemStatus.bought);
     expect(row.paidPrice, 139990);
     expect(find.text('₺1.399,90'), findsOneWidget);
-    expect(tester.widget<Checkbox>(checkboxOf(id)).value, isTrue);
+    expect(tester.widget<HeartCheck>(checkboxOf(id)).value, isTrue);
 
     // Unchecking moves it back and keeps the paid price.
     await tester.tap(checkboxOf(id));
@@ -135,7 +136,7 @@ void main() {
     expect(find.text('Çaydanlık'), findsOneWidget);
 
     // Category filter combined with a status that has no match.
-    await tester.tap(find.widgetWithText(FilterChip, 'Banyo'));
+    await tester.tap(find.widgetWithText(StitchChip, 'Banyo'));
     await tester.pumpAndSettle();
     expect(find.text('Bu filtreye uyan eşya yok.'), findsOneWidget);
   });

@@ -12,6 +12,33 @@ class AsyncValueView<T> extends StatelessWidget {
   final AsyncValue<T> value;
   final Widget Function(T data) data;
 
+  /// Sliver version for pages built on a [CustomScrollView].
+  static List<Widget> slivers<T>({
+    required AsyncValue<T> value,
+    required List<Widget> Function(T data) data,
+  }) {
+    return value.when(
+      data: data,
+      loading: () => const [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: Center(child: CircularProgressIndicator()),
+        ),
+      ],
+      error: (error, stackTrace) => [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: Builder(
+            builder: (context) => EmptyState(
+              icon: Icons.error_outline,
+              message: AppLocalizations.of(context).loadError,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return value.when(

@@ -267,5 +267,69 @@
       }
     }
   },
-  "starterListAllAdded": "Hazır listedeki tüm eşyalar zaten listende."
+  "starterListAllAdded": "Hazır listedeki tüm eşyalar zaten listende.",
+  "itemsHeaderTitle": "Sandığım",
+  "itemsHeaderFilled": "%{percent} dolu",
+  "@itemsHeaderFilled": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsHeaderProgress": "{bought} / {total} eşya alındı",
+  "@itemsHeaderProgress": {
+    "placeholders": {
+      "bought": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsHeaderSpent": "{amount} harcandı",
+  "@itemsHeaderSpent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsEmptyTitle": "Sandığın seni bekliyor",
+  "itemsNoCategoryTitle": "Önce bir kategori aç",
+  "categoriesHeaderTitle": "Odalar ve",
+  "categoriesHeaderAccent": "kategoriler",
+  "categoriesHeaderSummary": "{categories, plural, =0{Henüz kategori yok} other{{categories} kategori}} · {items, plural, =0{eşya yok} other{{items} eşya}}",
+  "@categoriesHeaderSummary": {
+    "placeholders": {
+      "categories": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetHeaderTitle": "Çeyiz",
+  "budgetHeaderAccent": "bütçesi",
+  "budgetUsedPercent": "Bütçenin %{percent} kadarı kullanıldı",
+  "@budgetUsedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetDetailsTitle": "Hesap dökümü",
+  "sharingHeaderTitle": "Birlikte",
+  "sharingHeaderAccent": "hazırlayın",
+  "sharingEmptyTitle": "Ortak sandık yakında",
+  "itemsFilterEmptyTitle": "Burada eşya yok",
+  "sharingYou": "Sen",
+  "sharingPartner": "Eşin",
+  "sharingFeaturesTitle": "Geldiğinde neler olacak",
+  "sharingFeatureInvite": "Davet koduyla aynı sandığa katılın",
+  "sharingFeatureSync": "Eşyaları ve fiyatları birlikte güncelleyin",
+  "sharingFeatureSeen": "Kimin neyi aldığını anında görün"
 }

@@ -1,3 +1,4 @@
+import 'package:ceyiz_defteri/core/widgets/ceyiz_components.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -49,12 +50,12 @@ void main() {
     await addItem(tester, name: 'Çaydanlık', category: 'Mutfak');
     await addItem(tester, name: 'Bornoz', category: 'Banyo');
 
-    await tester.tap(find.widgetWithText(FilterChip, 'Banyo'));
+    await tester.tap(find.widgetWithText(StitchChip, 'Banyo'));
     await tester.pumpAndSettle();
     expect(find.text('Bornoz'), findsOneWidget);
     expect(find.text('Çaydanlık'), findsNothing);
 
-    await tester.tap(find.widgetWithText(FilterChip, 'Tümü'));
+    await tester.tap(find.widgetWithText(StitchChip, 'Tümü'));
     await tester.pumpAndSettle();
     expect(find.text('Çaydanlık'), findsOneWidget);
   });

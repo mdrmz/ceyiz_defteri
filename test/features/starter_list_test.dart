@@ -52,6 +52,7 @@ void main() {
   testWidgets('adds picked items to their categories', (tester) async {
     final db = await pumpTestApp(tester);
 
+    await tester.ensureVisible(find.text('Hazır listeden ekle'));
     await tester.tap(find.text('Hazır listeden ekle'));
     await tester.pumpAndSettle();
     expect(find.text('Hazır çeyiz listesi'), findsOneWidget);

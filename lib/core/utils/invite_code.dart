@@ -25,6 +25,7 @@ abstract final class InviteCode {
     return code;
   }
 
-  static String format(String code) =>
-      code.length == length ? '${code.substring(0, 3)}-${code.substring(3)}' : code;
+  static String format(String code) => code.length == length
+      ? '${code.substring(0, 3)}-${code.substring(3)}'
+      : code;
 }

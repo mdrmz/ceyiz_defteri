@@ -145,7 +145,7 @@ abstract class AppLocalizations {
   /// No description provided for @sharingEmpty.
   ///
   /// In tr, this message translates to:
-  /// **'Eşinizle veya ailenizle ortak kullanım yakında.'**
+  /// **'Paylaşım bu sürümde henüz açık değil.'**
   String get sharingEmpty;
 
   /// No description provided for @itemDetailTitle.
@@ -1231,7 +1231,7 @@ abstract class AppLocalizations {
   /// No description provided for @sharingEmptyTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Ortak sandık yakında'**
+  /// **'Ortak sandık hazırlanıyor'**
   String get sharingEmptyTitle;
 
   /// No description provided for @itemsFilterEmptyTitle.
@@ -1255,7 +1255,7 @@ abstract class AppLocalizations {
   /// No description provided for @sharingFeaturesTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Geldiğinde neler olacak'**
+  /// **'Birlikte neler yapabilirsiniz'**
   String get sharingFeaturesTitle;
 
   /// No description provided for @sharingFeatureInvite.
@@ -1275,6 +1275,264 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kimin neyi aldığını anında görün'**
   String get sharingFeatureSeen;
+
+  /// No description provided for @sharingSignInTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı listede buluşun'**
+  String get sharingSignInTitle;
+
+  /// No description provided for @sharingSignInMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşin veya ailenle aynı çeyiz listesinde çalışmak için Google hesabınla giriş yap.'**
+  String get sharingSignInMessage;
+
+  /// No description provided for @sharingSignIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google ile giriş yap'**
+  String get sharingSignIn;
+
+  /// No description provided for @sharingSoloTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sandığını paylaş'**
+  String get sharingSoloTitle;
+
+  /// No description provided for @sharingSoloMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir davet kodu oluştur ve eşine gönder. O da kodu yazınca aynı listeyi görürsünüz.'**
+  String get sharingSoloMessage;
+
+  /// No description provided for @sharingSharedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sandığınız ortak'**
+  String get sharingSharedTitle;
+
+  /// No description provided for @sharingSharedMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biriniz bir eşya eklediğinde veya aldığında diğerinin telefonunda da görünür.'**
+  String get sharingSharedMessage;
+
+  /// No description provided for @sharingCreateInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet kodu oluştur'**
+  String get sharingCreateInvite;
+
+  /// No description provided for @sharingNewInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni davet kodu'**
+  String get sharingNewInvite;
+
+  /// No description provided for @sharingJoin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet koduyla katıl'**
+  String get sharingJoin;
+
+  /// No description provided for @sharingInviteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet kodun'**
+  String get sharingInviteTitle;
+
+  /// No description provided for @sharingInviteExpires.
+  ///
+  /// In tr, this message translates to:
+  /// **'{date} tarihine kadar geçerli'**
+  String sharingInviteExpires(DateTime date);
+
+  /// No description provided for @sharingCopy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kopyala'**
+  String get sharingCopy;
+
+  /// No description provided for @sharingCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod kopyalandı'**
+  String get sharingCopied;
+
+  /// No description provided for @sharingSendWhatsApp.
+  ///
+  /// In tr, this message translates to:
+  /// **'WhatsApp ile gönder'**
+  String get sharingSendWhatsApp;
+
+  /// No description provided for @sharingInviteMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çeyiz Defteri\'nde ortak listemize katıl. Uygulamada Paylaşım > Davet koduyla katıl\'a dokunup şu kodu yaz: {code}'**
+  String sharingInviteMessage(String code);
+
+  /// No description provided for @sharingJoinTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet koduyla katıl'**
+  String get sharingJoinTitle;
+
+  /// No description provided for @sharingJoinHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. KX7-29P'**
+  String get sharingJoinHint;
+
+  /// No description provided for @sharingJoinNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak listeye geçeceksin. Kendi listen silinmez; ayrılırsan ona dönersin.'**
+  String get sharingJoinNote;
+
+  /// No description provided for @sharingJoinAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katıl'**
+  String get sharingJoinAction;
+
+  /// No description provided for @sharingJoined.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak listeye katıldın'**
+  String get sharingJoined;
+
+  /// No description provided for @sharingMembersTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sandıktakiler'**
+  String get sharingMembersTitle;
+
+  /// No description provided for @sharingOwner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sandığın sahibi'**
+  String get sharingOwner;
+
+  /// No description provided for @sharingMember.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üye'**
+  String get sharingMember;
+
+  /// No description provided for @sharingYouSuffix.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} (sen)'**
+  String sharingYouSuffix(String name);
+
+  /// No description provided for @sharingUnknownName.
+  ///
+  /// In tr, this message translates to:
+  /// **'İsimsiz'**
+  String get sharingUnknownName;
+
+  /// No description provided for @sharingAccountTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap'**
+  String get sharingAccountTitle;
+
+  /// No description provided for @sharingSignedInAs.
+  ///
+  /// In tr, this message translates to:
+  /// **'{email} ile giriş yapıldı'**
+  String sharingSignedInAs(String email);
+
+  /// No description provided for @sharingSignOut.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkış yap'**
+  String get sharingSignOut;
+
+  /// No description provided for @sharingSignOutNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Listen telefonda kalır; tekrar giriş yapınca eşitleme sürer.'**
+  String get sharingSignOutNote;
+
+  /// No description provided for @sharingLeave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak listeden ayrıl'**
+  String get sharingLeave;
+
+  /// No description provided for @sharingLeaveTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak listeden ayrılınsın mı?'**
+  String get sharingLeaveTitle;
+
+  /// No description provided for @sharingLeaveMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu listeyi artık görmeyeceksin ve kendi listene döneceksin. Tekrar katılmak için yeni bir davet kodu gerekir.'**
+  String get sharingLeaveMessage;
+
+  /// No description provided for @sharingLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak listeden ayrıldın'**
+  String get sharingLeft;
+
+  /// No description provided for @sharingSyncNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflar şimdilik yalnızca çekildiği telefonda görünür.'**
+  String get sharingSyncNote;
+
+  /// No description provided for @sharingErrorNetwork.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternete bağlanılamadı. Bağlantını kontrol edip tekrar dene.'**
+  String get sharingErrorNetwork;
+
+  /// No description provided for @sharingErrorInvalidCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kod geçerli değil. Harfleri kontrol edip tekrar dene.'**
+  String get sharingErrorInvalidCode;
+
+  /// No description provided for @sharingErrorExpiredCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kodun süresi dolmuş. Eşinden yeni bir kod iste.'**
+  String get sharingErrorExpiredCode;
+
+  /// No description provided for @sharingErrorNotSignedIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce Google ile giriş yapmalısın.'**
+  String get sharingErrorNotSignedIn;
+
+  /// No description provided for @sharingErrorUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşım bu sürümde henüz açık değil.'**
+  String get sharingErrorUnavailable;
+
+  /// No description provided for @sharingErrorOwnerCannotLeave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sandığın sahibi ortak listeden ayrılamaz.'**
+  String get sharingErrorOwnerCannotLeave;
+
+  /// No description provided for @sharingErrorGeneric.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir şeyler ters gitti. Tekrar dene.'**
+  String get sharingErrorGeneric;
+
+  /// No description provided for @sharingLeaveAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrıl'**
+  String get sharingLeaveAction;
 }
 
 class _AppLocalizationsDelegate

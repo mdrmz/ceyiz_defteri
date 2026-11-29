@@ -107,11 +107,7 @@ class CloudSharingRepository implements SharingRepository {
         expiresAt: _clock().add(SharingRepository.inviteLifetime),
       );
       await _remote.saveInvite(invite);
-      return Invite(
-        code: code,
-        spaceId: spaceId,
-        expiresAt: invite.expiresAt,
-      );
+      return Invite(code: code, spaceId: spaceId, expiresAt: invite.expiresAt);
     });
   }
 

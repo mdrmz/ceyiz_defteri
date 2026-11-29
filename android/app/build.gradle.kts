@@ -4,6 +4,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Firebase settings come from google-services.json (downloaded from the
+// Firebase console). Without the file the app still builds, with sharing off.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
     namespace = "com.mdrmz.ceyizdefteri"
     compileSdk = flutter.compileSdkVersion

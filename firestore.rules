@@ -1,0 +1,80 @@
+rules_version = '2';
+
+// Security rules for Çeyiz Defteri. Paste into Firebase console >
+// Firestore Database > Rules, then Publish.
+//
+// - spaces/{spaceId}: name, ownerId, memberIds, joinCode, updatedAt
+// - spaces/{spaceId}/{collection}/{docId}: synced rows (members,
+//   categories, items, budget)
+// - invites/{code}: spaceId, createdBy, expiresAt (ms since epoch)
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function spaceData(spaceId) {
+      return get(/databases/$(database)/documents/spaces/$(spaceId)).data;
+    }
+
+    function isMember(spaceId) {
+      return signedIn() && request.auth.uid in spaceData(spaceId).memberIds;
+    }
+
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    // A member edits the space without changing who is in it.
+    function memberUpdate() {
+      return request.auth.uid in resource.data.memberIds
+        && changedOnly(['name', 'updatedAt', 'joinCode'])
+        && request.resource.data.ownerId == resource.data.ownerId;
+    }
+
+    // Someone who is not the owner removes only themselves.
+    function leaving() {
+      return request.auth.uid in resource.data.memberIds
+        && request.auth.uid != resource.data.ownerId
+        && changedOnly(['memberIds'])
+        && request.resource.data.memberIds.toSet()
+          == resource.data.memberIds.toSet().difference([request.auth.uid].toSet());
+    }
+
+    // Someone adds only themselves, naming a live invite for this space.
+    function joining(spaceId) {
+      let invite = get(/databases/$(database)/documents/invites/$(request.resource.data.joinCode)).data;
+      return !(request.auth.uid in resource.data.memberIds)
+        && changedOnly(['memberIds', 'joinCode'])
+        && request.resource.data.memberIds.toSet()
+          == resource.data.memberIds.toSet().union([request.auth.uid].toSet())
+        && invite.spaceId == spaceId
+        && invite.expiresAt > request.time.toMillis();
+    }
+
+    match /spaces/{spaceId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.memberIds;
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.memberIds == [request.auth.uid];
+      allow update: if signedIn()
+        && (memberUpdate() || leaving() || joining(spaceId));
+      allow delete: if false;
+
+      match /{collection}/{docId} {
+        allow read, write: if isMember(spaceId);
+      }
+    }
+
+    match /invites/{code} {
+      // Reading one code needs the code itself; listing is not allowed.
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && isMember(request.resource.data.spaceId);
+      allow update, delete: if signedIn()
+        && resource.data.createdBy == request.auth.uid;
+    }
+  }
+}

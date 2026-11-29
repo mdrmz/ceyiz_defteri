@@ -75,8 +75,7 @@ class Phone {
     await engine!.start();
   }
 
-  Future<List<Item>> itemsIn(String spaceId) =>
-      items.watchItems(spaceId).first;
+  Future<List<Item>> itemsIn(String spaceId) => items.watchItems(spaceId).first;
 
   Future<void> close() async {
     await engine?.stop();
@@ -257,18 +256,17 @@ void main() {
       expect(onA.paidPrice, 125000);
 
       // Ayşe adds an item and sets the budget, Mehmet sees them.
-      final category = (await a.categories.watchCategories(spaceId).first)
-          .single;
+      final category =
+          (await a.categories.watchCategories(spaceId).first).single;
       await a.items.createItem(
         spaceId,
         ItemInput(categoryId: category.id, name: 'Nevresim'),
       );
       await a.budgets.setTotalBudget(spaceId, 5000000);
       await settle([a, b]);
-      expect(
-        [for (final i in await b.itemsIn(spaceId)) i.name],
-        unorderedEquals(['Tencere', 'Nevresim']),
-      );
+      expect([
+        for (final i in await b.itemsIn(spaceId)) i.name,
+      ], unorderedEquals(['Tencere', 'Nevresim']));
       expect(await b.budgets.watchTotalBudget(spaceId).first, 5000000);
     });
 

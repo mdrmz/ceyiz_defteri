@@ -8,7 +8,7 @@
   "itemsEmpty": "Henüz eşya eklemediniz. + ile ilk eşyanızı ekleyin.",
   "categoriesEmpty": "Henüz kategori yok. + ile kategori ekleyin.",
   "budgetEmpty": "Eşya ekledikçe kategori özetleri burada görünecek.",
-  "sharingEmpty": "Eşinizle veya ailenizle ortak kullanım yakında.",
+  "sharingEmpty": "Paylaşım bu sürümde henüz açık değil.",
   "itemDetailTitle": "Eşya detayı",
   "localSpaceName": "Çeyizim",
   "seedCategoryKitchen": "Mutfak",
@@ -368,12 +368,84 @@
   "budgetDetailsTitle": "Hesap dökümü",
   "sharingHeaderTitle": "Birlikte",
   "sharingHeaderAccent": "hazırlayın",
-  "sharingEmptyTitle": "Ortak sandık yakında",
+  "sharingEmptyTitle": "Ortak sandık hazırlanıyor",
   "itemsFilterEmptyTitle": "Burada eşya yok",
   "sharingYou": "Sen",
   "sharingPartner": "Eşin",
-  "sharingFeaturesTitle": "Geldiğinde neler olacak",
+  "sharingFeaturesTitle": "Birlikte neler yapabilirsiniz",
   "sharingFeatureInvite": "Davet koduyla aynı sandığa katılın",
   "sharingFeatureSync": "Eşyaları ve fiyatları birlikte güncelleyin",
-  "sharingFeatureSeen": "Kimin neyi aldığını anında görün"
+  "sharingFeatureSeen": "Kimin neyi aldığını anında görün",
+  "sharingSignInTitle": "Aynı listede buluşun",
+  "sharingSignInMessage": "Eşin veya ailenle aynı çeyiz listesinde çalışmak için Google hesabınla giriş yap.",
+  "sharingSignIn": "Google ile giriş yap",
+  "sharingSoloTitle": "Sandığını paylaş",
+  "sharingSoloMessage": "Bir davet kodu oluştur ve eşine gönder. O da kodu yazınca aynı listeyi görürsünüz.",
+  "sharingSharedTitle": "Sandığınız ortak",
+  "sharingSharedMessage": "Biriniz bir eşya eklediğinde veya aldığında diğerinin telefonunda da görünür.",
+  "sharingCreateInvite": "Davet kodu oluştur",
+  "sharingNewInvite": "Yeni davet kodu",
+  "sharingJoin": "Davet koduyla katıl",
+  "sharingInviteTitle": "Davet kodun",
+  "sharingInviteExpires": "{date} tarihine kadar geçerli",
+  "@sharingInviteExpires": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMMd"
+      }
+    }
+  },
+  "sharingCopy": "Kopyala",
+  "sharingCopied": "Kod kopyalandı",
+  "sharingSendWhatsApp": "WhatsApp ile gönder",
+  "sharingInviteMessage": "Çeyiz Defteri'nde ortak listemize katıl. Uygulamada Paylaşım > Davet koduyla katıl'a dokunup şu kodu yaz: {code}",
+  "@sharingInviteMessage": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "sharingJoinTitle": "Davet koduyla katıl",
+  "sharingJoinHint": "Örn. KX7-29P",
+  "sharingJoinNote": "Ortak listeye geçeceksin. Kendi listen silinmez; ayrılırsan ona dönersin.",
+  "sharingJoinAction": "Katıl",
+  "sharingJoined": "Ortak listeye katıldın",
+  "sharingMembersTitle": "Sandıktakiler",
+  "sharingOwner": "Sandığın sahibi",
+  "sharingMember": "Üye",
+  "sharingYouSuffix": "{name} (sen)",
+  "@sharingYouSuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sharingUnknownName": "İsimsiz",
+  "sharingAccountTitle": "Hesap",
+  "sharingSignedInAs": "{email} ile giriş yapıldı",
+  "@sharingSignedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "sharingSignOut": "Çıkış yap",
+  "sharingSignOutNote": "Listen telefonda kalır; tekrar giriş yapınca eşitleme sürer.",
+  "sharingLeave": "Ortak listeden ayrıl",
+  "sharingLeaveTitle": "Ortak listeden ayrılınsın mı?",
+  "sharingLeaveMessage": "Bu listeyi artık görmeyeceksin ve kendi listene döneceksin. Tekrar katılmak için yeni bir davet kodu gerekir.",
+  "sharingLeft": "Ortak listeden ayrıldın",
+  "sharingSyncNote": "Fotoğraflar şimdilik yalnızca çekildiği telefonda görünür.",
+  "sharingErrorNetwork": "İnternete bağlanılamadı. Bağlantını kontrol edip tekrar dene.",
+  "sharingErrorInvalidCode": "Bu kod geçerli değil. Harfleri kontrol edip tekrar dene.",
+  "sharingErrorExpiredCode": "Bu kodun süresi dolmuş. Eşinden yeni bir kod iste.",
+  "sharingErrorNotSignedIn": "Önce Google ile giriş yapmalısın.",
+  "sharingErrorUnavailable": "Paylaşım bu sürümde henüz açık değil.",
+  "sharingErrorOwnerCannotLeave": "Sandığın sahibi ortak listeden ayrılamaz.",
+  "sharingErrorGeneric": "Bir şeyler ters gitti. Tekrar dene.",
+  "sharingLeaveAction": "Ayrıl"
 }

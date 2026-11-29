@@ -36,7 +36,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Eşya ekledikçe kategori özetleri burada görünecek.';
 
   @override
-  String get sharingEmpty => 'Eşinizle veya ailenizle ortak kullanım yakında.';
+  String get sharingEmpty => 'Paylaşım bu sürümde henüz açık değil.';
 
   @override
   String get itemDetailTitle => 'Eşya detayı';
@@ -663,7 +663,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sharingHeaderAccent => 'hazırlayın';
 
   @override
-  String get sharingEmptyTitle => 'Ortak sandık yakında';
+  String get sharingEmptyTitle => 'Ortak sandık hazırlanıyor';
 
   @override
   String get itemsFilterEmptyTitle => 'Burada eşya yok';
@@ -675,7 +675,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sharingPartner => 'Eşin';
 
   @override
-  String get sharingFeaturesTitle => 'Geldiğinde neler olacak';
+  String get sharingFeaturesTitle => 'Birlikte neler yapabilirsiniz';
 
   @override
   String get sharingFeatureInvite => 'Davet koduyla aynı sandığa katılın';
@@ -685,4 +685,155 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sharingFeatureSeen => 'Kimin neyi aldığını anında görün';
+
+  @override
+  String get sharingSignInTitle => 'Aynı listede buluşun';
+
+  @override
+  String get sharingSignInMessage =>
+      'Eşin veya ailenle aynı çeyiz listesinde çalışmak için Google hesabınla giriş yap.';
+
+  @override
+  String get sharingSignIn => 'Google ile giriş yap';
+
+  @override
+  String get sharingSoloTitle => 'Sandığını paylaş';
+
+  @override
+  String get sharingSoloMessage =>
+      'Bir davet kodu oluştur ve eşine gönder. O da kodu yazınca aynı listeyi görürsünüz.';
+
+  @override
+  String get sharingSharedTitle => 'Sandığınız ortak';
+
+  @override
+  String get sharingSharedMessage =>
+      'Biriniz bir eşya eklediğinde veya aldığında diğerinin telefonunda da görünür.';
+
+  @override
+  String get sharingCreateInvite => 'Davet kodu oluştur';
+
+  @override
+  String get sharingNewInvite => 'Yeni davet kodu';
+
+  @override
+  String get sharingJoin => 'Davet koduyla katıl';
+
+  @override
+  String get sharingInviteTitle => 'Davet kodun';
+
+  @override
+  String sharingInviteExpires(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString tarihine kadar geçerli';
+  }
+
+  @override
+  String get sharingCopy => 'Kopyala';
+
+  @override
+  String get sharingCopied => 'Kod kopyalandı';
+
+  @override
+  String get sharingSendWhatsApp => 'WhatsApp ile gönder';
+
+  @override
+  String sharingInviteMessage(String code) {
+    return 'Çeyiz Defteri\'nde ortak listemize katıl. Uygulamada Paylaşım > Davet koduyla katıl\'a dokunup şu kodu yaz: $code';
+  }
+
+  @override
+  String get sharingJoinTitle => 'Davet koduyla katıl';
+
+  @override
+  String get sharingJoinHint => 'Örn. KX7-29P';
+
+  @override
+  String get sharingJoinNote =>
+      'Ortak listeye geçeceksin. Kendi listen silinmez; ayrılırsan ona dönersin.';
+
+  @override
+  String get sharingJoinAction => 'Katıl';
+
+  @override
+  String get sharingJoined => 'Ortak listeye katıldın';
+
+  @override
+  String get sharingMembersTitle => 'Sandıktakiler';
+
+  @override
+  String get sharingOwner => 'Sandığın sahibi';
+
+  @override
+  String get sharingMember => 'Üye';
+
+  @override
+  String sharingYouSuffix(String name) {
+    return '$name (sen)';
+  }
+
+  @override
+  String get sharingUnknownName => 'İsimsiz';
+
+  @override
+  String get sharingAccountTitle => 'Hesap';
+
+  @override
+  String sharingSignedInAs(String email) {
+    return '$email ile giriş yapıldı';
+  }
+
+  @override
+  String get sharingSignOut => 'Çıkış yap';
+
+  @override
+  String get sharingSignOutNote =>
+      'Listen telefonda kalır; tekrar giriş yapınca eşitleme sürer.';
+
+  @override
+  String get sharingLeave => 'Ortak listeden ayrıl';
+
+  @override
+  String get sharingLeaveTitle => 'Ortak listeden ayrılınsın mı?';
+
+  @override
+  String get sharingLeaveMessage =>
+      'Bu listeyi artık görmeyeceksin ve kendi listene döneceksin. Tekrar katılmak için yeni bir davet kodu gerekir.';
+
+  @override
+  String get sharingLeft => 'Ortak listeden ayrıldın';
+
+  @override
+  String get sharingSyncNote =>
+      'Fotoğraflar şimdilik yalnızca çekildiği telefonda görünür.';
+
+  @override
+  String get sharingErrorNetwork =>
+      'İnternete bağlanılamadı. Bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get sharingErrorInvalidCode =>
+      'Bu kod geçerli değil. Harfleri kontrol edip tekrar dene.';
+
+  @override
+  String get sharingErrorExpiredCode =>
+      'Bu kodun süresi dolmuş. Eşinden yeni bir kod iste.';
+
+  @override
+  String get sharingErrorNotSignedIn => 'Önce Google ile giriş yapmalısın.';
+
+  @override
+  String get sharingErrorUnavailable => 'Paylaşım bu sürümde henüz açık değil.';
+
+  @override
+  String get sharingErrorOwnerCannotLeave =>
+      'Sandığın sahibi ortak listeden ayrılamaz.';
+
+  @override
+  String get sharingErrorGeneric => 'Bir şeyler ters gitti. Tekrar dene.';
+
+  @override
+  String get sharingLeaveAction => 'Ayrıl';
 }

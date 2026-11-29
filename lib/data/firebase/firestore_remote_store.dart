@@ -142,13 +142,16 @@ class FirestoreRemoteStore implements RemoteStore {
 
   @override
   Stream<List<RemoteDoc>> watchDocs(String spaceId, String collection) {
-    return _space(spaceId).collection(collection).snapshots().map(
-      (snap) => [
-        for (final change in snap.docChanges)
-          if (change.type != DocumentChangeType.removed)
-            if (change.doc.data() case final data?)
-              (id: change.doc.id, data: data),
-      ],
-    );
+    return _space(spaceId)
+        .collection(collection)
+        .snapshots()
+        .map(
+          (snap) => [
+            for (final change in snap.docChanges)
+              if (change.type != DocumentChangeType.removed)
+                if (change.doc.data() case final data?)
+                  (id: change.doc.id, data: data),
+          ],
+        );
   }
 }

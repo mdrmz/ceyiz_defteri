@@ -287,4 +287,245 @@ class AppLocalizationsTr extends AppLocalizations {
   String budgetCategoryAmounts(String spent, String planned) {
     return 'Ödenen $spent · Planlanan $planned';
   }
+
+  @override
+  String get starterItemCookwareSet => 'Tencere seti';
+
+  @override
+  String get starterItemPanSet => 'Tava seti';
+
+  @override
+  String get starterItemPressureCooker => 'Düdüklü tencere';
+
+  @override
+  String get starterItemCutlerySet => 'Çatal bıçak kaşık takımı';
+
+  @override
+  String get starterItemDinnerSet => 'Yemek takımı';
+
+  @override
+  String get starterItemBreakfastSet => 'Kahvaltı takımı';
+
+  @override
+  String get starterItemTeaSet => 'Çay takımı';
+
+  @override
+  String get starterItemCoffeeCupSet => 'Türk kahvesi fincan takımı';
+
+  @override
+  String get starterItemGlassSet => 'Su bardağı takımı';
+
+  @override
+  String get starterItemTeapot => 'Çaydanlık';
+
+  @override
+  String get starterItemStorageContainers => 'Saklama kabı seti';
+
+  @override
+  String get starterItemBakingDishSet => 'Fırın kabı seti';
+
+  @override
+  String get starterItemKnifeSet => 'Bıçak seti';
+
+  @override
+  String get starterItemCuttingBoard => 'Kesme tahtası';
+
+  @override
+  String get starterItemSpiceRack => 'Baharatlık seti';
+
+  @override
+  String get starterItemMattress => 'Yatak';
+
+  @override
+  String get starterItemBedBase => 'Baza ve başlık';
+
+  @override
+  String get starterItemWardrobe => 'Gardırop';
+
+  @override
+  String get starterItemDresser => 'Şifonyer';
+
+  @override
+  String get starterItemDuvetCoverSet => 'Nevresim takımı';
+
+  @override
+  String get starterItemDuvet => 'Yorgan';
+
+  @override
+  String get starterItemPillow => 'Yastık';
+
+  @override
+  String get starterItemBlanket => 'Battaniye';
+
+  @override
+  String get starterItemCoverlet => 'Pike';
+
+  @override
+  String get starterItemBedspread => 'Yatak örtüsü';
+
+  @override
+  String get starterItemMattressProtector => 'Alez';
+
+  @override
+  String get starterItemBedsideLamp => 'Gece lambası';
+
+  @override
+  String get starterItemBathrobeSet => 'Bornoz seti';
+
+  @override
+  String get starterItemTowelSet => 'Havlu seti';
+
+  @override
+  String get starterItemBathMatSet => 'Banyo paspası seti';
+
+  @override
+  String get starterItemBathAccessorySet => 'Banyo aksesuar seti';
+
+  @override
+  String get starterItemLaundryBasket => 'Kirli sepeti';
+
+  @override
+  String get starterItemBathCabinet => 'Banyo dolabı';
+
+  @override
+  String get starterItemShowerCurtain => 'Duş perdesi';
+
+  @override
+  String get starterItemScale => 'Tartı';
+
+  @override
+  String get starterItemSofaSet => 'Koltuk takımı';
+
+  @override
+  String get starterItemDiningTable => 'Yemek masası ve sandalyeler';
+
+  @override
+  String get starterItemCoffeeTableSet => 'Sehpa takımı';
+
+  @override
+  String get starterItemTvUnit => 'TV ünitesi';
+
+  @override
+  String get starterItemRug => 'Halı';
+
+  @override
+  String get starterItemChandelier => 'Avize';
+
+  @override
+  String get starterItemCurtain => 'Fon perde';
+
+  @override
+  String get starterItemBookcase => 'Kitaplık';
+
+  @override
+  String get starterItemDecor => 'Dekoratif obje';
+
+  @override
+  String get starterItemFridge => 'Buzdolabı';
+
+  @override
+  String get starterItemWashingMachine => 'Çamaşır makinesi';
+
+  @override
+  String get starterItemDishwasher => 'Bulaşık makinesi';
+
+  @override
+  String get starterItemOven => 'Fırın';
+
+  @override
+  String get starterItemHob => 'Ocak';
+
+  @override
+  String get starterItemTelevision => 'Televizyon';
+
+  @override
+  String get starterItemVacuumCleaner => 'Elektrikli süpürge';
+
+  @override
+  String get starterItemIron => 'Ütü';
+
+  @override
+  String get starterItemMicrowave => 'Mikrodalga fırın';
+
+  @override
+  String get starterItemTeaMachine => 'Çay makinesi';
+
+  @override
+  String get starterItemCoffeeMachine => 'Kahve makinesi';
+
+  @override
+  String get starterItemBlenderSet => 'Blender seti';
+
+  @override
+  String get starterItemToaster => 'Tost makinesi';
+
+  @override
+  String get starterItemKettle => 'Su ısıtıcısı';
+
+  @override
+  String get starterItemHairDryer => 'Saç kurutma makinesi';
+
+  @override
+  String get starterItemTablecloth => 'Masa örtüsü';
+
+  @override
+  String get starterItemKitchenTowelSet => 'Mutfak havlusu seti';
+
+  @override
+  String get starterItemCushion => 'Kırlent';
+
+  @override
+  String get starterItemSofaCover => 'Koltuk örtüsü';
+
+  @override
+  String get starterItemLaceSet => 'Dantel takımı';
+
+  @override
+  String get starterItemPrayerRug => 'Seccade';
+
+  @override
+  String get starterItemDoorMat => 'Kapı paspası';
+
+  @override
+  String get starterItemSheerCurtain => 'Tül perde';
+
+  @override
+  String get starterListTitle => 'Hazır çeyiz listesi';
+
+  @override
+  String get starterListOpen => 'Hazır listeden ekle';
+
+  @override
+  String get starterListSelectAll => 'Tümünü seç';
+
+  @override
+  String get starterListClearAll => 'Seçimi kaldır';
+
+  @override
+  String get starterListAlreadyAdded => 'Listende var';
+
+  @override
+  String starterListAddSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşyayı ekle',
+      zero: 'Eşya seçin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String starterListAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşya eklendi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get starterListAllAdded =>
+      'Hazır listedeki tüm eşyalar zaten listende.';
 }

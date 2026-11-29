@@ -36,7 +36,17 @@ class _ItemsPageState extends ConsumerState<ItemsPage> {
     final hasCategories = categories.value?.isNotEmpty ?? false;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navItems)),
+      appBar: AppBar(
+        title: Text(l10n.navItems),
+        actions: [
+          IconButton(
+            key: const ValueKey('open-starter-list'),
+            tooltip: l10n.starterListOpen,
+            icon: const Icon(Icons.playlist_add),
+            onPressed: () => context.push(AppRoutes.starterList),
+          ),
+        ],
+      ),
       floatingActionButton: hasCategories
           ? FloatingActionButton(
               tooltip: l10n.itemAdd,
@@ -52,6 +62,7 @@ class _ItemsPageState extends ConsumerState<ItemsPage> {
             return EmptyState(
               icon: Icons.category,
               message: l10n.itemsNeedCategory,
+              action: const _StarterListButton(),
             );
           }
           // Drop a filter whose category was deleted.
@@ -61,7 +72,11 @@ class _ItemsPageState extends ConsumerState<ItemsPage> {
           return AsyncValueView(
             value: ref.watch(itemsProvider),
             data: (items) => items.isEmpty
-                ? EmptyState(icon: Icons.checklist, message: l10n.itemsEmpty)
+                ? EmptyState(
+                    icon: Icons.checklist,
+                    message: l10n.itemsEmpty,
+                    action: const _StarterListButton(),
+                  )
                 : Column(
                     children: [
                       _StatusFilterBar(
@@ -105,6 +120,19 @@ class _ItemsPageState extends ConsumerState<ItemsPage> {
     StatusFilter.planned => item.status == ItemStatus.planned,
     StatusFilter.bought => item.status == ItemStatus.bought,
   };
+}
+
+class _StarterListButton extends StatelessWidget {
+  const _StarterListButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return FilledButton.tonalIcon(
+      onPressed: () => context.push(AppRoutes.starterList),
+      icon: const Icon(Icons.playlist_add),
+      label: Text(AppLocalizations.of(context).starterListOpen),
+    );
+  }
 }
 
 class _StatusFilterBar extends StatelessWidget {

@@ -11,6 +11,9 @@ abstract interface class ItemRepository {
 
   Future<Item> createItem(String spaceId, ItemInput input);
 
+  /// Creates all [inputs] in one transaction.
+  Future<void> createItems(String spaceId, List<ItemInput> inputs);
+
   Future<void> updateItem(String id, ItemInput input);
 
   /// Marks the item as bought for [paidPrice] kuruş (null when unknown).

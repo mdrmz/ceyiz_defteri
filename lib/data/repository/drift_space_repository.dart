@@ -37,16 +37,33 @@ class DriftSpaceRepository implements SpaceRepository {
               ownerId: SpaceRepository.localOwnerId,
             ),
           );
+      final categoryIds = [for (final _ in seeds) newId()];
+      // Same timestamp for every starter item, so the list orders them by
+      // name within each category.
+      final now = DateTime.now();
       await _db.batch((batch) {
         batch.insertAll(_db.categories, [
           for (var i = 0; i < seeds.length; i++)
             db.CategoriesCompanion.insert(
-              id: newId(),
+              id: categoryIds[i],
               spaceId: spaceId,
               name: seeds[i].name,
               icon: Value(seeds[i].icon),
               sortOrder: Value(i),
             ),
+        ]);
+        batch.insertAll(_db.items, [
+          for (var i = 0; i < seeds.length; i++)
+            for (final item in seeds[i].items)
+              db.ItemsCompanion.insert(
+                id: newId(),
+                spaceId: spaceId,
+                categoryId: categoryIds[i],
+                name: item.name,
+                quantity: Value(item.quantity),
+                createdAt: Value(now),
+                updatedAt: Value(now),
+              ),
         ]);
       });
       return spaceId;

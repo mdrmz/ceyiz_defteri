@@ -27,8 +27,8 @@ void main() {
   Future<String> localSpace() => spaces.ensureLocalSpace(
     name: 'Çeyizim',
     seeds: [
-      (name: 'Mutfak', icon: 'kitchen'),
-      (name: 'Banyo', icon: 'bathtub'),
+      (name: 'Mutfak', icon: 'kitchen', items: []),
+      (name: 'Banyo', icon: 'bathtub', items: []),
     ],
   );
 
@@ -42,6 +42,38 @@ void main() {
       final seeded = await categories.watchCategories(first).first;
       expect(seeded.map((c) => c.name), ['Mutfak', 'Banyo']);
       expect(seeded.map((c) => c.sortOrder), [0, 1]);
+    });
+
+    test('creates starter items with the space, only once', () async {
+      Future<String> withItems() => spaces.ensureLocalSpace(
+        name: 'Çeyizim',
+        seeds: [
+          (
+            name: 'Mutfak',
+            icon: 'kitchen',
+            items: [
+              (name: 'Tencere seti', quantity: 1),
+              (name: 'Çay takımı', quantity: 1),
+            ],
+          ),
+          (
+            name: 'Yatak Odası',
+            icon: 'bed',
+            items: [(name: 'Yastık', quantity: 2)],
+          ),
+        ],
+      );
+      final spaceId = await withItems();
+      await withItems();
+
+      final seededCategories = await categories.watchCategories(spaceId).first;
+      final seededItems = await items.watchItems(spaceId).first;
+      expect(seededItems, hasLength(3));
+      final pillow = seededItems.singleWhere((i) => i.name == 'Yastık');
+      expect(pillow.quantity, 2);
+      expect(pillow.categoryId, seededCategories[1].id);
+      expect(pillow.status, ItemStatus.planned);
+      expect(pillow.plannedPrice, isNull);
     });
   });
 
@@ -116,6 +148,21 @@ void main() {
   });
 
   group('ItemRepository', () {
+    test('createItems adds every item at once', () async {
+      final spaceId = await localSpace();
+      final cats = await categories.watchCategories(spaceId).first;
+
+      await items.createItems(spaceId, [
+        ItemInput(categoryId: cats.first.id, name: ' Çaydanlık '),
+        ItemInput(categoryId: cats.last.id, name: 'Bornoz seti', quantity: 2),
+      ]);
+
+      final all = await items.watchItems(spaceId).first;
+      expect(all.map((i) => i.name), ['Bornoz seti', 'Çaydanlık']);
+      expect(all.first.quantity, 2);
+      expect(all.first.categoryId, cats.last.id);
+    });
+
     test('create, update and delete an item', () async {
       final spaceId = await localSpace();
       final cats = await categories.watchCategories(spaceId).first;

@@ -72,6 +72,28 @@ class DriftItemRepository implements ItemRepository {
   }
 
   @override
+  Future<void> createItems(String spaceId, List<ItemInput> inputs) async {
+    final now = DateTime.now();
+    await _db.batch((batch) {
+      batch.insertAll(_db.items, [
+        for (final input in inputs)
+          db.ItemsCompanion.insert(
+            id: newId(),
+            spaceId: spaceId,
+            categoryId: input.categoryId,
+            name: input.name.trim(),
+            quantity: Value(input.quantity),
+            plannedPrice: Value(input.plannedPrice),
+            paidPrice: Value(input.paidPrice),
+            note: Value(_cleanNote(input.note)),
+            createdAt: Value(now),
+            updatedAt: Value(now),
+          ),
+      ]);
+    });
+  }
+
+  @override
   Future<void> updateItem(String id, ItemInput input) async {
     await (_db.update(_db.items)..where((i) => i.id.equals(id))).write(
       db.ItemsCompanion(

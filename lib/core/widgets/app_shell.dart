@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import 'sandik_nav_bar.dart';
+import 'sandik_nav_icons.dart';
 
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
@@ -21,26 +22,13 @@ class AppShell extends StatelessWidget {
           initialLocation: index == navigationShell.currentIndex,
         ),
         destinations: [
+          SandikNavDestination(glyph: NavGlyph.chest, label: l10n.navItems),
           SandikNavDestination(
-            icon: Icons.checklist_rounded,
-            selectedIcon: Icons.checklist_rounded,
-            label: l10n.navItems,
-          ),
-          SandikNavDestination(
-            icon: Icons.grid_view_outlined,
-            selectedIcon: Icons.grid_view_rounded,
+            glyph: NavGlyph.rooms,
             label: l10n.navCategories,
           ),
-          SandikNavDestination(
-            icon: Icons.account_balance_wallet_outlined,
-            selectedIcon: Icons.account_balance_wallet_rounded,
-            label: l10n.navBudget,
-          ),
-          SandikNavDestination(
-            icon: Icons.favorite_border_rounded,
-            selectedIcon: Icons.favorite_rounded,
-            label: l10n.navSharing,
-          ),
+          SandikNavDestination(glyph: NavGlyph.pouch, label: l10n.navBudget),
+          SandikNavDestination(glyph: NavGlyph.rings, label: l10n.navSharing),
         ],
       ),
     );

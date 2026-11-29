@@ -1,16 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/ceyiz_palette.dart';
+import 'sandik_nav_icons.dart';
 
 class SandikNavDestination {
-  const SandikNavDestination({
-    required this.icon,
-    required this.selectedIcon,
-    required this.label,
-  });
+  const SandikNavDestination({required this.glyph, required this.label});
 
-  final IconData icon;
-  final IconData selectedIcon;
+  final NavGlyph glyph;
   final String label;
 }
 
@@ -98,16 +94,31 @@ class _NavItem extends StatelessWidget {
           curve: Curves.easeOutCubic,
           width: selected ? 18 : 0,
           height: 3,
-          margin: const EdgeInsets.only(bottom: 6),
+          margin: const EdgeInsets.only(bottom: 4),
           decoration: BoxDecoration(
             color: palette.brass,
             borderRadius: BorderRadius.circular(2),
           ),
         ),
-        Icon(
-          selected ? destination.selectedIcon : destination.icon,
-          color: color,
-          size: 24,
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOutCubic,
+          width: 54,
+          height: 30,
+          decoration: BoxDecoration(
+            color: selected
+                ? palette.brassLight.withValues(alpha: .28)
+                : palette.brassLight.withValues(alpha: 0),
+            borderRadius: BorderRadius.circular(15),
+          ),
+          alignment: Alignment.center,
+          child: NavGlyphIcon(
+            glyph: destination.glyph,
+            color: color,
+            fill: palette.brassLight,
+            gold: palette.brass,
+            selected: selected,
+          ),
         ),
         const SizedBox(height: 3),
         Text(

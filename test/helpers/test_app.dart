@@ -5,6 +5,7 @@ import 'package:ceyiz_defteri/data/repository/providers.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 Future<AppDatabase> pumpTestApp(
   WidgetTester tester, {
   bool seedStarterItems = false,
+  List<Override> overrides = const [],
 }) async {
   final db = AppDatabase(
     DatabaseConnection(
@@ -30,6 +32,7 @@ Future<AppDatabase> pumpTestApp(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
         seedStarterItemsProvider.overrideWithValue(seedStarterItems),
+        ...overrides,
       ],
       child: const CeyizApp(),
     ),

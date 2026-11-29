@@ -19,3 +19,19 @@ flutter test
 - `lib/l10n/`: Türkçe metinler (`app_tr.arb`)
 
 Fiyatlar veritabanında kuruş cinsinden tam sayı olarak tutulur.
+
+## Fiyat karşılaştırma ve ortaklık bağlantıları
+
+Eşya detayındaki "En ucuzunu bul" butonu, eşyanın adıyla Akakçe, Cimri,
+Trendyol veya Hepsiburada aramasını tarayıcıda açar. Fiyat çekilmez.
+
+Ortaklık kimlikleri repoda tutulmaz. Derlerken sorgu parametresi olarak verilir,
+verilmezse düz arama linki açılır:
+
+```bash
+flutter build appbundle \
+  --dart-define=HEPSIBURADA_AFFILIATE_PARAMS='param=deger' \
+  --dart-define=TRENDYOL_AFFILIATE_PARAMS='param=deger'
+```
+
+Parametre adları ve değerleri ortaklık programının verdiği bağlantıdan alınır.

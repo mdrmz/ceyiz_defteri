@@ -4,12 +4,14 @@ import '../../core/utils/id_generator.dart';
 import '../../core/utils/turkish_collation.dart';
 import '../drift/app_database.dart' as db;
 import '../models/item.dart';
+import '../photos/photo_storage.dart';
 import 'item_repository.dart';
 
 class DriftItemRepository implements ItemRepository {
-  DriftItemRepository(this._db);
+  DriftItemRepository(this._db, {this._photoStorage});
 
   final db.AppDatabase _db;
+  final PhotoStorage? _photoStorage;
 
   static Item _toModel(db.Item row) => Item(
     id: row.id,
@@ -134,11 +136,15 @@ class DriftItemRepository implements ItemRepository {
 
   @override
   Future<void> deleteItem(String id) async {
-    await (_db.update(_db.items)..where((i) => i.id.equals(id))).write(
-      db.ItemsCompanion(
-        isDeleted: const Value(true),
-        updatedAt: Value(DateTime.now()),
-      ),
-    );
+    final now = DateTime.now();
+    final paths = await _db.transaction(() async {
+      await (_db.update(_db.items)..where((i) => i.id.equals(id))).write(
+        db.ItemsCompanion(isDeleted: const Value(true), updatedAt: Value(now)),
+      );
+      return _db.softDeletePhotosOfItems((i) => i.id.equals(id), now);
+    });
+    for (final path in paths) {
+      await _photoStorage?.delete(path);
+    }
   }
 }

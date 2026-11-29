@@ -11,6 +11,7 @@ import '../../core/widgets/empty_state.dart';
 import '../../data/models/item.dart';
 import '../../data/repository/providers.dart';
 import '../../l10n/app_localizations.dart';
+import 'item_photos_section.dart';
 import 'mark_bought.dart';
 
 class ItemDetailPage extends ConsumerWidget {
@@ -108,6 +109,7 @@ class _ItemDetails extends ConsumerWidget {
                   onPressed: () => toggleItemBought(context, ref, item),
                 ),
         ),
+        ItemPhotosSection(itemId: item.id),
         if (category.isNotEmpty)
           ListTile(
             leading: Icon(CategoryIcons.resolve(category.first.icon)),

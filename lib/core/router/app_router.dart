@@ -7,6 +7,7 @@ import '../../features/categories/categories_page.dart';
 import '../../features/items/item_detail_page.dart';
 import '../../features/items/item_form_page.dart';
 import '../../features/items/items_page.dart';
+import '../../features/items/photo_viewer_page.dart';
 import '../../features/items/starter_list_page.dart';
 import '../../features/sharing/sharing_page.dart';
 import '../widgets/app_shell.dart';
@@ -28,6 +29,10 @@ abstract final class AppRoutes {
         ).toString();
   static String itemDetail(String id) => '$items/$id';
   static String editItem(String id) => '$items/$id/edit';
+  static String itemPhotos(String id, {int index = 0}) => Uri(
+    path: '$items/$id/photos',
+    queryParameters: {'index': '$index'},
+  ).toString();
 }
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -71,6 +76,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         parentNavigatorKey: _rootNavigatorKey,
                         builder: (context, state) =>
                             ItemFormPage(itemId: state.pathParameters['id']),
+                      ),
+                      GoRoute(
+                        path: 'photos',
+                        parentNavigatorKey: _rootNavigatorKey,
+                        builder: (context, state) => PhotoViewerPage(
+                          itemId: state.pathParameters['id']!,
+                          initialIndex:
+                              int.tryParse(
+                                state.uri.queryParameters['index'] ?? '',
+                              ) ??
+                              0,
+                        ),
                       ),
                     ],
                   ),

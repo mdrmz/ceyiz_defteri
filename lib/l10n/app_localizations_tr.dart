@@ -528,4 +528,44 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get starterListAllAdded =>
       'Hazır listedeki tüm eşyalar zaten listende.';
+
+  @override
+  String get itemPhotosTitle => 'Fotoğraflar';
+
+  @override
+  String get photosEmpty => 'Henüz fotoğraf yok.';
+
+  @override
+  String get photoAdd => 'Fotoğraf ekle';
+
+  @override
+  String get photoFromCamera => 'Kamerayla çek';
+
+  @override
+  String get photoFromGallery => 'Galeriden seç';
+
+  @override
+  String get photoOpen => 'Fotoğrafı aç';
+
+  @override
+  String get photoAddFailed => 'Fotoğraf eklenemedi.';
+
+  @override
+  String photoLimitReached(int max) {
+    return 'Bir eşyaya en fazla $max fotoğraf eklenebilir.';
+  }
+
+  @override
+  String photoViewerTitle(int index, int count) {
+    return '$index / $count';
+  }
+
+  @override
+  String get photoDeleteTitle => 'Fotoğraf silinsin mi?';
+
+  @override
+  String get photoDeleteMessage => 'Bu fotoğraf eşyadan kaldırılacak.';
+
+  @override
+  String get photoDeleted => 'Fotoğraf silindi.';
 }

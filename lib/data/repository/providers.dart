@@ -6,14 +6,19 @@ import '../drift/database_provider.dart';
 import '../models/budget_summary.dart';
 import '../models/item.dart';
 import '../models/item_category.dart';
+import '../models/item_photo.dart';
+import '../photos/photo_picker.dart';
+import '../photos/photo_storage.dart';
 import '../templates/starter_list.dart';
 import 'budget_repository.dart';
 import 'category_repository.dart';
 import 'drift_budget_repository.dart';
 import 'drift_category_repository.dart';
 import 'drift_item_repository.dart';
+import 'drift_photo_repository.dart';
 import 'drift_space_repository.dart';
 import 'item_repository.dart';
+import 'photo_repository.dart';
 import 'space_repository.dart';
 
 final spaceRepositoryProvider = Provider<SpaceRepository>(
@@ -21,11 +26,32 @@ final spaceRepositoryProvider = Provider<SpaceRepository>(
 );
 
 final categoryRepositoryProvider = Provider<CategoryRepository>(
-  (ref) => DriftCategoryRepository(ref.watch(appDatabaseProvider)),
+  (ref) => DriftCategoryRepository(
+    ref.watch(appDatabaseProvider),
+    photoStorage: ref.watch(photoStorageProvider),
+  ),
 );
 
 final itemRepositoryProvider = Provider<ItemRepository>(
-  (ref) => DriftItemRepository(ref.watch(appDatabaseProvider)),
+  (ref) => DriftItemRepository(
+    ref.watch(appDatabaseProvider),
+    photoStorage: ref.watch(photoStorageProvider),
+  ),
+);
+
+/// Where photo files are kept. Tests override it with a temporary folder.
+final photoStorageProvider = Provider<PhotoStorage>(
+  (ref) => LocalPhotoStorage(),
+);
+
+/// Takes or picks photos. Tests override it with a fake.
+final photoPickerProvider = Provider<PhotoPicker>((ref) => SystemPhotoPicker());
+
+final photoRepositoryProvider = Provider<PhotoRepository>(
+  (ref) => DriftPhotoRepository(
+    ref.watch(appDatabaseProvider),
+    ref.watch(photoStorageProvider),
+  ),
 );
 
 final budgetRepositoryProvider = Provider<BudgetRepository>(
@@ -74,6 +100,19 @@ final itemsProvider = StreamProvider<List<Item>>((ref) async* {
 final itemProvider = StreamProvider.autoDispose.family<Item?, String>(
   (ref, id) => ref.watch(itemRepositoryProvider).watchItem(id),
 );
+
+final itemPhotosProvider = StreamProvider.autoDispose
+    .family<List<ItemPhoto>, String>(
+      (ref, itemId) => ref.watch(photoRepositoryProvider).watchPhotos(itemId),
+    );
+
+/// The first photo of each item in the current space, keyed by item id.
+final coverPhotosProvider = StreamProvider<Map<String, ItemPhoto>>((
+  ref,
+) async* {
+  final spaceId = await ref.watch(currentSpaceIdProvider.future);
+  yield* ref.watch(photoRepositoryProvider).watchCoverPhotos(spaceId);
+});
 
 /// Number of non-deleted items in each category, keyed by category id.
 final itemCountsProvider = Provider<AsyncValue<Map<String, int>>>((ref) {

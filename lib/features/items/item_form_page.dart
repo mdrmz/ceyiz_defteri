@@ -12,23 +12,45 @@ import '../../data/repository/providers.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Adds a new item, or edits the item with [itemId].
-class ItemFormPage extends ConsumerWidget {
+class ItemFormPage extends ConsumerStatefulWidget {
   const ItemFormPage({super.key, this.itemId, this.initialCategoryId});
 
   final String? itemId;
   final String? initialCategoryId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ItemFormPage> createState() => _ItemFormPageState();
+}
+
+class _ItemFormPageState extends ConsumerState<ItemFormPage> {
+  final _formStateKey = GlobalKey<_ItemFormState>();
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final id = itemId;
+    final id = widget.itemId;
+    final initialCategoryId = widget.initialCategoryId;
     final categories = ref.watch(categoriesProvider);
     final item = id == null
         ? const AsyncData<Item?>(null)
         : ref.watch(itemProvider(id));
+    final showsForm =
+        (categories.value?.isNotEmpty ?? false) &&
+        (id == null || item.value != null);
 
     return Scaffold(
-      appBar: AppBar(title: Text(id == null ? l10n.itemAdd : l10n.itemEdit)),
+      appBar: AppBar(
+        title: Text(id == null ? l10n.itemAdd : l10n.itemEdit),
+        actions: [
+          if (showsForm)
+            // Reachable while the keyboard hides the button below the form.
+            TextButton(
+              key: const ValueKey('item-save-top'),
+              onPressed: () => _formStateKey.currentState?.save(),
+              child: Text(l10n.actionSave),
+            ),
+        ],
+      ),
       body: AsyncValueView(
         value: categories,
         data: (categories) => AsyncValueView(
@@ -47,6 +69,7 @@ class ItemFormPage extends ConsumerWidget {
               );
             }
             return _ItemForm(
+              key: _formStateKey,
               categories: categories,
               initial: item,
               initialCategoryId: initialCategoryId,
@@ -60,6 +83,7 @@ class ItemFormPage extends ConsumerWidget {
 
 class _ItemForm extends ConsumerStatefulWidget {
   const _ItemForm({
+    super.key,
     required this.categories,
     required this.initial,
     required this.initialCategoryId,
@@ -119,7 +143,7 @@ class _ItemFormState extends ConsumerState<_ItemForm> {
     super.dispose();
   }
 
-  Future<void> _save() async {
+  Future<void> save() async {
     if (_saving || !_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
 
@@ -237,7 +261,7 @@ class _ItemFormState extends ConsumerState<_ItemForm> {
           ),
           const SizedBox(height: 24),
           FilledButton(
-            onPressed: _saving ? null : _save,
+            onPressed: _saving ? null : save,
             child: Text(l10n.actionSave),
           ),
         ],

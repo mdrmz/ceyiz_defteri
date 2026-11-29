@@ -73,7 +73,7 @@ void main() {
     expect(find.text('Eşyayı düzenle'), findsOneWidget);
     await fill(tester, 'item-name', 'Havlu seti');
     await fill(tester, 'item-paid-price', '180,90');
-    await tester.tap(find.text('Kaydet'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Kaydet'));
     await tester.pumpAndSettle();
 
     expect(find.text('Havlu seti'), findsOneWidget);
@@ -89,5 +89,35 @@ void main() {
     final row = await db.select(db.items).getSingle();
     expect(row.isDeleted, isTrue);
     expect(row.paidPrice, 18090);
+  });
+
+  testWidgets('opens the item form after visiting the categories tab', (
+    tester,
+  ) async {
+    final db = await pumpTestApp(tester);
+
+    // Both tabs stay alive with their own add button; their hero tags must
+    // not clash when the form route is pushed.
+    await tester.tap(find.text('Kategoriler').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Eşyalar').last);
+    await tester.pumpAndSettle();
+    await addItem(tester, name: 'Ütü', category: 'Elektronik');
+
+    expect(tester.takeException(), isNull);
+    expect((await db.select(db.items).getSingle()).name, 'Ütü');
+  });
+
+  testWidgets('saves the item from the app bar button', (tester) async {
+    final db = await pumpTestApp(tester);
+
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    await fill(tester, 'item-name', 'Nevresim');
+    await tester.tap(find.byKey(const ValueKey('item-save-top')));
+    await tester.pumpAndSettle();
+
+    expect((await db.select(db.items).getSingle()).name, 'Nevresim');
+    expect(find.text('Nevresim'), findsOneWidget);
   });
 }

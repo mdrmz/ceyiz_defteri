@@ -39,6 +39,7 @@ class _ItemsPageState extends ConsumerState<ItemsPage> {
       appBar: AppBar(title: Text(l10n.navItems)),
       floatingActionButton: hasCategories
           ? FloatingActionButton(
+              heroTag: 'items-fab',
               tooltip: l10n.itemAdd,
               onPressed: () =>
                   context.push(AppRoutes.newItemIn(_categoryFilter)),

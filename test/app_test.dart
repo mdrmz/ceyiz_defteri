@@ -16,9 +16,6 @@ void main() {
 
     await tester.tap(find.text('Paylaşım'));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Eşinizle veya ailenizle ortak kullanım yakında.'),
-      findsOneWidget,
-    );
+    expect(find.text('Paylaşım bu sürümde henüz açık değil.'), findsOneWidget);
   });
 }

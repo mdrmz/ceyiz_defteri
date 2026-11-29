@@ -18,6 +18,9 @@ class Spaces extends Table with SyncColumns {
   TextColumn get ownerId => text()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 
+  /// Whether the space lives in the cloud and is synced between members.
+  BoolColumn get isShared => boolean().withDefault(const Constant(false))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -27,6 +30,9 @@ class Spaces extends Table with SyncColumns {
 class SpaceMembers extends Table with SyncColumns {
   TextColumn get spaceId => text().references(Spaces, #id)();
   TextColumn get userId => text()();
+
+  /// Name shown to other members, from the member's Google account.
+  TextColumn get displayName => text().nullable()();
   DateTimeColumn get joinedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
@@ -91,4 +97,13 @@ class Budgets extends Table with SyncColumns {
 
   @override
   Set<Column<Object>> get primaryKey => {spaceId};
+}
+
+/// Device-only key/value settings, such as the space in use. Never synced.
+class LocalSettings extends Table {
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
 }

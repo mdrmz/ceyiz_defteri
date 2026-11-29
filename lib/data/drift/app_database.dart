@@ -8,22 +8,55 @@ export 'tables.dart';
 part 'app_database.g.dart';
 
 @DriftDatabase(
-  tables: [Spaces, SpaceMembers, Categories, Items, ItemPhotos, Budgets],
+  tables: [
+    Spaces,
+    SpaceMembers,
+    Categories,
+    Items,
+    ItemPhotos,
+    Budgets,
+    LocalSettings,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'ceyiz_defteri'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.addColumn(spaces, spaces.isShared);
+        await m.addColumn(spaceMembers, spaceMembers.displayName);
+        await m.createTable(localSettings);
+      }
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
   );
+
+  /// The device-only setting [key], or null when it is not set.
+  Future<String?> readSetting(String key) async {
+    final row = await (select(
+      localSettings,
+    )..where((s) => s.key.equals(key))).getSingleOrNull();
+    return row?.value;
+  }
+
+  Future<void> writeSetting(String key, String? value) async {
+    if (value == null) {
+      await (delete(localSettings)..where((s) => s.key.equals(key))).go();
+    } else {
+      await into(localSettings).insertOnConflictUpdate(
+        LocalSettingsCompanion.insert(key: key, value: value),
+      );
+    }
+  }
 
   /// Sum of `paidPrice` of bought, non-deleted items in a space, in kuruş.
   Future<int> spentInSpace(String spaceId) async {

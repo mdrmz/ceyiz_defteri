@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../../core/utils/id_generator.dart';
+import '../../core/utils/turkish_collation.dart';
 import '../drift/app_database.dart' as db;
 import '../models/item.dart';
 import 'item_repository.dart';
@@ -32,12 +33,14 @@ class DriftItemRepository implements ItemRepository {
   @override
   Stream<List<Item>> watchItems(String spaceId) {
     final query = _db.select(_db.items)
-      ..where((i) => i.spaceId.equals(spaceId) & i.isDeleted.equals(false))
-      ..orderBy([
-        (i) => OrderingTerm.desc(i.createdAt),
-        (i) => OrderingTerm.asc(i.name),
-      ]);
-    return query.watch().map((rows) => rows.map(_toModel).toList());
+      ..where((i) => i.spaceId.equals(spaceId) & i.isDeleted.equals(false));
+    return query.watch().map(
+      (rows) => rows.map(_toModel).toList()
+        ..sort((a, b) {
+          final byDate = b.createdAt.compareTo(a.createdAt);
+          return byDate != 0 ? byDate : compareTurkish(a.name, b.name);
+        }),
+    );
   }
 
   @override

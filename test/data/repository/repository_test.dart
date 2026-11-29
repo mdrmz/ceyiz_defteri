@@ -148,6 +148,24 @@ void main() {
   });
 
   group('ItemRepository', () {
+    test('lists items with the same date in Turkish order', () async {
+      final spaceId = await localSpace();
+      final cats = await categories.watchCategories(spaceId).first;
+
+      await items.createItems(spaceId, [
+        for (final name in ['Ütü', 'Zeytinlik', 'Çaydanlık', 'Cezve'])
+          ItemInput(categoryId: cats.first.id, name: name),
+      ]);
+
+      final all = await items.watchItems(spaceId).first;
+      expect(all.map((i) => i.name), [
+        'Cezve',
+        'Çaydanlık',
+        'Ütü',
+        'Zeytinlik',
+      ]);
+    });
+
     test('createItems adds every item at once', () async {
       final spaceId = await localSpace();
       final cats = await categories.watchCategories(spaceId).first;

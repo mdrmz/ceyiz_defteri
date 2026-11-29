@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/category_icons.dart';
+import '../../core/utils/turkish_collation.dart';
 import '../../core/widgets/async_value_view.dart';
 import '../../data/models/item.dart';
 import '../../data/models/item_category.dart';
@@ -10,10 +11,8 @@ import '../../data/repository/providers.dart';
 import '../../data/templates/starter_list.dart';
 import '../../l10n/app_localizations.dart';
 
-/// Lower-cases [text] the Turkish way ("I" → "ı", "İ" → "i") and trims it,
-/// so names can be compared regardless of case.
-String normalizeName(String text) =>
-    text.trim().replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase();
+/// Trims and lower-cases [text] so names can be compared regardless of case.
+String normalizeName(String text) => turkishLowerCase(text.trim());
 
 /// The user's category for [starter]: one with the same name, else one with
 /// the same icon, else null.

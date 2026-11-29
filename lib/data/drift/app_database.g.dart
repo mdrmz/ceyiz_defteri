@@ -80,6 +80,21 @@ class $SpacesTable extends Spaces with TableInfo<$SpacesTable, Space> {
     requiredDuringInsert: false,
     defaultValue: currentDateAndTime,
   );
+  static const VerificationMeta _isSharedMeta = const VerificationMeta(
+    'isShared',
+  );
+  @override
+  late final GeneratedColumn<bool> isShared = GeneratedColumn<bool>(
+    'is_shared',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_shared" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     updatedAt,
@@ -88,6 +103,7 @@ class $SpacesTable extends Spaces with TableInfo<$SpacesTable, Space> {
     name,
     ownerId,
     createdAt,
+    isShared,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -140,6 +156,12 @@ class $SpacesTable extends Spaces with TableInfo<$SpacesTable, Space> {
         createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
       );
     }
+    if (data.containsKey('is_shared')) {
+      context.handle(
+        _isSharedMeta,
+        isShared.isAcceptableOrUnknown(data['is_shared']!, _isSharedMeta),
+      );
+    }
     return context;
   }
 
@@ -173,6 +195,10 @@ class $SpacesTable extends Spaces with TableInfo<$SpacesTable, Space> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
       )!,
+      isShared: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_shared'],
+      )!,
     );
   }
 
@@ -189,6 +215,9 @@ class Space extends DataClass implements Insertable<Space> {
   final String name;
   final String ownerId;
   final DateTime createdAt;
+
+  /// Whether the space lives in the cloud and is synced between members.
+  final bool isShared;
   const Space({
     required this.updatedAt,
     required this.isDeleted,
@@ -196,6 +225,7 @@ class Space extends DataClass implements Insertable<Space> {
     required this.name,
     required this.ownerId,
     required this.createdAt,
+    required this.isShared,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -206,6 +236,7 @@ class Space extends DataClass implements Insertable<Space> {
     map['name'] = Variable<String>(name);
     map['owner_id'] = Variable<String>(ownerId);
     map['created_at'] = Variable<DateTime>(createdAt);
+    map['is_shared'] = Variable<bool>(isShared);
     return map;
   }
 
@@ -217,6 +248,7 @@ class Space extends DataClass implements Insertable<Space> {
       name: Value(name),
       ownerId: Value(ownerId),
       createdAt: Value(createdAt),
+      isShared: Value(isShared),
     );
   }
 
@@ -232,6 +264,7 @@ class Space extends DataClass implements Insertable<Space> {
       name: serializer.fromJson<String>(json['name']),
       ownerId: serializer.fromJson<String>(json['ownerId']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      isShared: serializer.fromJson<bool>(json['isShared']),
     );
   }
   @override
@@ -244,6 +277,7 @@ class Space extends DataClass implements Insertable<Space> {
       'name': serializer.toJson<String>(name),
       'ownerId': serializer.toJson<String>(ownerId),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'isShared': serializer.toJson<bool>(isShared),
     };
   }
 
@@ -254,6 +288,7 @@ class Space extends DataClass implements Insertable<Space> {
     String? name,
     String? ownerId,
     DateTime? createdAt,
+    bool? isShared,
   }) => Space(
     updatedAt: updatedAt ?? this.updatedAt,
     isDeleted: isDeleted ?? this.isDeleted,
@@ -261,6 +296,7 @@ class Space extends DataClass implements Insertable<Space> {
     name: name ?? this.name,
     ownerId: ownerId ?? this.ownerId,
     createdAt: createdAt ?? this.createdAt,
+    isShared: isShared ?? this.isShared,
   );
   Space copyWithCompanion(SpacesCompanion data) {
     return Space(
@@ -270,6 +306,7 @@ class Space extends DataClass implements Insertable<Space> {
       name: data.name.present ? data.name.value : this.name,
       ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      isShared: data.isShared.present ? data.isShared.value : this.isShared,
     );
   }
 
@@ -281,14 +318,15 @@ class Space extends DataClass implements Insertable<Space> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('ownerId: $ownerId, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('isShared: $isShared')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode =>
-      Object.hash(updatedAt, isDeleted, id, name, ownerId, createdAt);
+      Object.hash(updatedAt, isDeleted, id, name, ownerId, createdAt, isShared);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -298,7 +336,8 @@ class Space extends DataClass implements Insertable<Space> {
           other.id == this.id &&
           other.name == this.name &&
           other.ownerId == this.ownerId &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.isShared == this.isShared);
 }
 
 class SpacesCompanion extends UpdateCompanion<Space> {
@@ -308,6 +347,7 @@ class SpacesCompanion extends UpdateCompanion<Space> {
   final Value<String> name;
   final Value<String> ownerId;
   final Value<DateTime> createdAt;
+  final Value<bool> isShared;
   final Value<int> rowid;
   const SpacesCompanion({
     this.updatedAt = const Value.absent(),
@@ -316,6 +356,7 @@ class SpacesCompanion extends UpdateCompanion<Space> {
     this.name = const Value.absent(),
     this.ownerId = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.isShared = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SpacesCompanion.insert({
@@ -325,6 +366,7 @@ class SpacesCompanion extends UpdateCompanion<Space> {
     required String name,
     required String ownerId,
     this.createdAt = const Value.absent(),
+    this.isShared = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -336,6 +378,7 @@ class SpacesCompanion extends UpdateCompanion<Space> {
     Expression<String>? name,
     Expression<String>? ownerId,
     Expression<DateTime>? createdAt,
+    Expression<bool>? isShared,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -345,6 +388,7 @@ class SpacesCompanion extends UpdateCompanion<Space> {
       if (name != null) 'name': name,
       if (ownerId != null) 'owner_id': ownerId,
       if (createdAt != null) 'created_at': createdAt,
+      if (isShared != null) 'is_shared': isShared,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -356,6 +400,7 @@ class SpacesCompanion extends UpdateCompanion<Space> {
     Value<String>? name,
     Value<String>? ownerId,
     Value<DateTime>? createdAt,
+    Value<bool>? isShared,
     Value<int>? rowid,
   }) {
     return SpacesCompanion(
@@ -365,6 +410,7 @@ class SpacesCompanion extends UpdateCompanion<Space> {
       name: name ?? this.name,
       ownerId: ownerId ?? this.ownerId,
       createdAt: createdAt ?? this.createdAt,
+      isShared: isShared ?? this.isShared,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -390,6 +436,9 @@ class SpacesCompanion extends UpdateCompanion<Space> {
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
+    if (isShared.present) {
+      map['is_shared'] = Variable<bool>(isShared.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -405,6 +454,7 @@ class SpacesCompanion extends UpdateCompanion<Space> {
           ..write('name: $name, ')
           ..write('ownerId: $ownerId, ')
           ..write('createdAt: $createdAt, ')
+          ..write('isShared: $isShared, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -467,6 +517,17 @@ class $SpaceMembersTable extends SpaceMembers
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _displayNameMeta = const VerificationMeta(
+    'displayName',
+  );
+  @override
+  late final GeneratedColumn<String> displayName = GeneratedColumn<String>(
+    'display_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _joinedAtMeta = const VerificationMeta(
     'joinedAt',
   );
@@ -485,6 +546,7 @@ class $SpaceMembersTable extends SpaceMembers
     isDeleted,
     spaceId,
     userId,
+    displayName,
     joinedAt,
   ];
   @override
@@ -527,6 +589,15 @@ class $SpaceMembersTable extends SpaceMembers
     } else if (isInserting) {
       context.missing(_userIdMeta);
     }
+    if (data.containsKey('display_name')) {
+      context.handle(
+        _displayNameMeta,
+        displayName.isAcceptableOrUnknown(
+          data['display_name']!,
+          _displayNameMeta,
+        ),
+      );
+    }
     if (data.containsKey('joined_at')) {
       context.handle(
         _joinedAtMeta,
@@ -558,6 +629,10 @@ class $SpaceMembersTable extends SpaceMembers
         DriftSqlType.string,
         data['${effectivePrefix}user_id'],
       )!,
+      displayName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}display_name'],
+      ),
       joinedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}joined_at'],
@@ -576,12 +651,16 @@ class SpaceMember extends DataClass implements Insertable<SpaceMember> {
   final bool isDeleted;
   final String spaceId;
   final String userId;
+
+  /// Name shown to other members, from the member's Google account.
+  final String? displayName;
   final DateTime joinedAt;
   const SpaceMember({
     required this.updatedAt,
     required this.isDeleted,
     required this.spaceId,
     required this.userId,
+    this.displayName,
     required this.joinedAt,
   });
   @override
@@ -591,6 +670,9 @@ class SpaceMember extends DataClass implements Insertable<SpaceMember> {
     map['is_deleted'] = Variable<bool>(isDeleted);
     map['space_id'] = Variable<String>(spaceId);
     map['user_id'] = Variable<String>(userId);
+    if (!nullToAbsent || displayName != null) {
+      map['display_name'] = Variable<String>(displayName);
+    }
     map['joined_at'] = Variable<DateTime>(joinedAt);
     return map;
   }
@@ -601,6 +683,9 @@ class SpaceMember extends DataClass implements Insertable<SpaceMember> {
       isDeleted: Value(isDeleted),
       spaceId: Value(spaceId),
       userId: Value(userId),
+      displayName: displayName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(displayName),
       joinedAt: Value(joinedAt),
     );
   }
@@ -615,6 +700,7 @@ class SpaceMember extends DataClass implements Insertable<SpaceMember> {
       isDeleted: serializer.fromJson<bool>(json['isDeleted']),
       spaceId: serializer.fromJson<String>(json['spaceId']),
       userId: serializer.fromJson<String>(json['userId']),
+      displayName: serializer.fromJson<String?>(json['displayName']),
       joinedAt: serializer.fromJson<DateTime>(json['joinedAt']),
     );
   }
@@ -626,6 +712,7 @@ class SpaceMember extends DataClass implements Insertable<SpaceMember> {
       'isDeleted': serializer.toJson<bool>(isDeleted),
       'spaceId': serializer.toJson<String>(spaceId),
       'userId': serializer.toJson<String>(userId),
+      'displayName': serializer.toJson<String?>(displayName),
       'joinedAt': serializer.toJson<DateTime>(joinedAt),
     };
   }
@@ -635,12 +722,14 @@ class SpaceMember extends DataClass implements Insertable<SpaceMember> {
     bool? isDeleted,
     String? spaceId,
     String? userId,
+    Value<String?> displayName = const Value.absent(),
     DateTime? joinedAt,
   }) => SpaceMember(
     updatedAt: updatedAt ?? this.updatedAt,
     isDeleted: isDeleted ?? this.isDeleted,
     spaceId: spaceId ?? this.spaceId,
     userId: userId ?? this.userId,
+    displayName: displayName.present ? displayName.value : this.displayName,
     joinedAt: joinedAt ?? this.joinedAt,
   );
   SpaceMember copyWithCompanion(SpaceMembersCompanion data) {
@@ -649,6 +738,9 @@ class SpaceMember extends DataClass implements Insertable<SpaceMember> {
       isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
       spaceId: data.spaceId.present ? data.spaceId.value : this.spaceId,
       userId: data.userId.present ? data.userId.value : this.userId,
+      displayName: data.displayName.present
+          ? data.displayName.value
+          : this.displayName,
       joinedAt: data.joinedAt.present ? data.joinedAt.value : this.joinedAt,
     );
   }
@@ -660,6 +752,7 @@ class SpaceMember extends DataClass implements Insertable<SpaceMember> {
           ..write('isDeleted: $isDeleted, ')
           ..write('spaceId: $spaceId, ')
           ..write('userId: $userId, ')
+          ..write('displayName: $displayName, ')
           ..write('joinedAt: $joinedAt')
           ..write(')'))
         .toString();
@@ -667,7 +760,7 @@ class SpaceMember extends DataClass implements Insertable<SpaceMember> {
 
   @override
   int get hashCode =>
-      Object.hash(updatedAt, isDeleted, spaceId, userId, joinedAt);
+      Object.hash(updatedAt, isDeleted, spaceId, userId, displayName, joinedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -676,6 +769,7 @@ class SpaceMember extends DataClass implements Insertable<SpaceMember> {
           other.isDeleted == this.isDeleted &&
           other.spaceId == this.spaceId &&
           other.userId == this.userId &&
+          other.displayName == this.displayName &&
           other.joinedAt == this.joinedAt);
 }
 
@@ -684,6 +778,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMember> {
   final Value<bool> isDeleted;
   final Value<String> spaceId;
   final Value<String> userId;
+  final Value<String?> displayName;
   final Value<DateTime> joinedAt;
   final Value<int> rowid;
   const SpaceMembersCompanion({
@@ -691,6 +786,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMember> {
     this.isDeleted = const Value.absent(),
     this.spaceId = const Value.absent(),
     this.userId = const Value.absent(),
+    this.displayName = const Value.absent(),
     this.joinedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -699,6 +795,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMember> {
     this.isDeleted = const Value.absent(),
     required String spaceId,
     required String userId,
+    this.displayName = const Value.absent(),
     this.joinedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : spaceId = Value(spaceId),
@@ -708,6 +805,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMember> {
     Expression<bool>? isDeleted,
     Expression<String>? spaceId,
     Expression<String>? userId,
+    Expression<String>? displayName,
     Expression<DateTime>? joinedAt,
     Expression<int>? rowid,
   }) {
@@ -716,6 +814,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMember> {
       if (isDeleted != null) 'is_deleted': isDeleted,
       if (spaceId != null) 'space_id': spaceId,
       if (userId != null) 'user_id': userId,
+      if (displayName != null) 'display_name': displayName,
       if (joinedAt != null) 'joined_at': joinedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -726,6 +825,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMember> {
     Value<bool>? isDeleted,
     Value<String>? spaceId,
     Value<String>? userId,
+    Value<String?>? displayName,
     Value<DateTime>? joinedAt,
     Value<int>? rowid,
   }) {
@@ -734,6 +834,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMember> {
       isDeleted: isDeleted ?? this.isDeleted,
       spaceId: spaceId ?? this.spaceId,
       userId: userId ?? this.userId,
+      displayName: displayName ?? this.displayName,
       joinedAt: joinedAt ?? this.joinedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -754,6 +855,9 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMember> {
     if (userId.present) {
       map['user_id'] = Variable<String>(userId.value);
     }
+    if (displayName.present) {
+      map['display_name'] = Variable<String>(displayName.value);
+    }
     if (joinedAt.present) {
       map['joined_at'] = Variable<DateTime>(joinedAt.value);
     }
@@ -770,6 +874,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMember> {
           ..write('isDeleted: $isDeleted, ')
           ..write('spaceId: $spaceId, ')
           ..write('userId: $userId, ')
+          ..write('displayName: $displayName, ')
           ..write('joinedAt: $joinedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -2791,6 +2896,214 @@ class BudgetsCompanion extends UpdateCompanion<Budget> {
   }
 }
 
+class $LocalSettingsTable extends LocalSettings
+    with TableInfo<$LocalSettingsTable, LocalSetting> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalSettingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<String> value = GeneratedColumn<String>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, value];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_settings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalSetting> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  LocalSetting map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalSetting(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value'],
+      )!,
+    );
+  }
+
+  @override
+  $LocalSettingsTable createAlias(String alias) {
+    return $LocalSettingsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalSetting extends DataClass implements Insertable<LocalSetting> {
+  final String key;
+  final String value;
+  const LocalSetting({required this.key, required this.value});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['value'] = Variable<String>(value);
+    return map;
+  }
+
+  LocalSettingsCompanion toCompanion(bool nullToAbsent) {
+    return LocalSettingsCompanion(key: Value(key), value: Value(value));
+  }
+
+  factory LocalSetting.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalSetting(
+      key: serializer.fromJson<String>(json['key']),
+      value: serializer.fromJson<String>(json['value']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'value': serializer.toJson<String>(value),
+    };
+  }
+
+  LocalSetting copyWith({String? key, String? value}) =>
+      LocalSetting(key: key ?? this.key, value: value ?? this.value);
+  LocalSetting copyWithCompanion(LocalSettingsCompanion data) {
+    return LocalSetting(
+      key: data.key.present ? data.key.value : this.key,
+      value: data.value.present ? data.value.value : this.value,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalSetting(')
+          ..write('key: $key, ')
+          ..write('value: $value')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, value);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalSetting &&
+          other.key == this.key &&
+          other.value == this.value);
+}
+
+class LocalSettingsCompanion extends UpdateCompanion<LocalSetting> {
+  final Value<String> key;
+  final Value<String> value;
+  final Value<int> rowid;
+  const LocalSettingsCompanion({
+    this.key = const Value.absent(),
+    this.value = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LocalSettingsCompanion.insert({
+    required String key,
+    required String value,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       value = Value(value);
+  static Insertable<LocalSetting> custom({
+    Expression<String>? key,
+    Expression<String>? value,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (value != null) 'value': value,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LocalSettingsCompanion copyWith({
+    Value<String>? key,
+    Value<String>? value,
+    Value<int>? rowid,
+  }) {
+    return LocalSettingsCompanion(
+      key: key ?? this.key,
+      value: value ?? this.value,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<String>(value.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalSettingsCompanion(')
+          ..write('key: $key, ')
+          ..write('value: $value, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2800,6 +3113,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ItemsTable items = $ItemsTable(this);
   late final $ItemPhotosTable itemPhotos = $ItemPhotosTable(this);
   late final $BudgetsTable budgets = $BudgetsTable(this);
+  late final $LocalSettingsTable localSettings = $LocalSettingsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2811,6 +3125,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     items,
     itemPhotos,
     budgets,
+    localSettings,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -2824,6 +3139,7 @@ typedef $$SpacesTableCreateCompanionBuilder = SpacesCompanion Function({
   required String name,
   required String ownerId,
   Value<DateTime> createdAt,
+  Value<bool> isShared,
   Value<int> rowid,
 });
 typedef $$SpacesTableUpdateCompanionBuilder = SpacesCompanion Function({
@@ -2833,6 +3149,7 @@ typedef $$SpacesTableUpdateCompanionBuilder = SpacesCompanion Function({
   Value<String> name,
   Value<String> ownerId,
   Value<DateTime> createdAt,
+  Value<bool> isShared,
   Value<int> rowid,
 });
 
@@ -2951,6 +3268,11 @@ class $$SpacesTableFilterComposer
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isShared => $composableBuilder(
+    column: $table.isShared,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3093,6 +3415,11 @@ class $$SpacesTableOrderingComposer
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get isShared => $composableBuilder(
+    column: $table.isShared,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SpacesTableAnnotationComposer
@@ -3121,6 +3448,9 @@ class $$SpacesTableAnnotationComposer
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get isShared =>
+      $composableBuilder(column: $table.isShared, builder: (column) => column);
 
   Expression<T> spaceMembersRefs<T extends Object>(
     Expression<T> Function($$SpaceMembersTableAnnotationComposer a) f,
@@ -3262,6 +3592,7 @@ class $$SpacesTableTableManager
                 Value<String> name = const Value.absent(),
                 Value<String> ownerId = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<bool> isShared = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SpacesCompanion(
                 updatedAt: updatedAt,
@@ -3270,6 +3601,7 @@ class $$SpacesTableTableManager
                 name: name,
                 ownerId: ownerId,
                 createdAt: createdAt,
+                isShared: isShared,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3280,6 +3612,7 @@ class $$SpacesTableTableManager
                 required String name,
                 required String ownerId,
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<bool> isShared = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SpacesCompanion.insert(
                 updatedAt: updatedAt,
@@ -3288,6 +3621,7 @@ class $$SpacesTableTableManager
                 name: name,
                 ownerId: ownerId,
                 createdAt: createdAt,
+                isShared: isShared,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -3425,6 +3759,7 @@ typedef $$SpaceMembersTableCreateCompanionBuilder =
       Value<bool> isDeleted,
       required String spaceId,
       required String userId,
+      Value<String?> displayName,
       Value<DateTime> joinedAt,
       Value<int> rowid,
     });
@@ -3434,6 +3769,7 @@ typedef $$SpaceMembersTableUpdateCompanionBuilder =
       Value<bool> isDeleted,
       Value<String> spaceId,
       Value<String> userId,
+      Value<String?> displayName,
       Value<DateTime> joinedAt,
       Value<int> rowid,
     });
@@ -3481,6 +3817,11 @@ class $$SpaceMembersTableFilterComposer
 
   ColumnFilters<String> get userId => $composableBuilder(
     column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get displayName => $composableBuilder(
+    column: $table.displayName,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3537,6 +3878,11 @@ class $$SpaceMembersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get joinedAt => $composableBuilder(
     column: $table.joinedAt,
     builder: (column) => ColumnOrderings(column),
@@ -3583,6 +3929,11 @@ class $$SpaceMembersTableAnnotationComposer
 
   GeneratedColumn<String> get userId =>
       $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get joinedAt =>
       $composableBuilder(column: $table.joinedAt, builder: (column) => column);
@@ -3643,6 +3994,7 @@ class $$SpaceMembersTableTableManager
                 Value<bool> isDeleted = const Value.absent(),
                 Value<String> spaceId = const Value.absent(),
                 Value<String> userId = const Value.absent(),
+                Value<String?> displayName = const Value.absent(),
                 Value<DateTime> joinedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SpaceMembersCompanion(
@@ -3650,6 +4002,7 @@ class $$SpaceMembersTableTableManager
                 isDeleted: isDeleted,
                 spaceId: spaceId,
                 userId: userId,
+                displayName: displayName,
                 joinedAt: joinedAt,
                 rowid: rowid,
               ),
@@ -3659,6 +4012,7 @@ class $$SpaceMembersTableTableManager
                 Value<bool> isDeleted = const Value.absent(),
                 required String spaceId,
                 required String userId,
+                Value<String?> displayName = const Value.absent(),
                 Value<DateTime> joinedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SpaceMembersCompanion.insert(
@@ -3666,6 +4020,7 @@ class $$SpaceMembersTableTableManager
                 isDeleted: isDeleted,
                 spaceId: spaceId,
                 userId: userId,
+                displayName: displayName,
                 joinedAt: joinedAt,
                 rowid: rowid,
               ),
@@ -5468,6 +5823,153 @@ typedef $$BudgetsTableProcessedTableManager =
       Budget,
       PrefetchHooks Function({bool spaceId})
     >;
+typedef $$LocalSettingsTableCreateCompanionBuilder =
+    LocalSettingsCompanion Function({
+      required String key,
+      required String value,
+      Value<int> rowid,
+    });
+typedef $$LocalSettingsTableUpdateCompanionBuilder =
+    LocalSettingsCompanion Function({
+      Value<String> key,
+      Value<String> value,
+      Value<int> rowid,
+    });
+
+class $$LocalSettingsTableFilterComposer
+    extends Composer<_$AppDatabase, $LocalSettingsTable> {
+  $$LocalSettingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LocalSettingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LocalSettingsTable> {
+  $$LocalSettingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LocalSettingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LocalSettingsTable> {
+  $$LocalSettingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+}
+
+class $$LocalSettingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LocalSettingsTable,
+          LocalSetting,
+          $$LocalSettingsTableFilterComposer,
+          $$LocalSettingsTableOrderingComposer,
+          $$LocalSettingsTableAnnotationComposer,
+          $$LocalSettingsTableCreateCompanionBuilder,
+          $$LocalSettingsTableUpdateCompanionBuilder,
+          (
+            LocalSetting,
+            BaseReferences<_$AppDatabase, $LocalSettingsTable, LocalSetting>,
+          ),
+          LocalSetting,
+          PrefetchHooks Function()
+        > {
+  $$LocalSettingsTableTableManager(_$AppDatabase db, $LocalSettingsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalSettingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalSettingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LocalSettingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> key = const Value.absent(),
+            Value<String> value = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => LocalSettingsCompanion(key: key, value: value, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String key,
+                required String value,
+                Value<int> rowid = const Value.absent(),
+              }) => LocalSettingsCompanion.insert(
+                key: key,
+                value: value,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LocalSettingsTable, LocalSetting>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $LocalSettingsTable,
+                    LocalSetting
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LocalSettingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LocalSettingsTable,
+      LocalSetting,
+      $$LocalSettingsTableFilterComposer,
+      $$LocalSettingsTableOrderingComposer,
+      $$LocalSettingsTableAnnotationComposer,
+      $$LocalSettingsTableCreateCompanionBuilder,
+      $$LocalSettingsTableUpdateCompanionBuilder,
+      (
+        LocalSetting,
+        BaseReferences<_$AppDatabase, $LocalSettingsTable, LocalSetting>,
+      ),
+      LocalSetting,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5484,4 +5986,6 @@ class $AppDatabaseManager {
       $$ItemPhotosTableTableManager(_db, _db.itemPhotos);
   $$BudgetsTableTableManager get budgets =>
       $$BudgetsTableTableManager(_db, _db.budgets);
+  $$LocalSettingsTableTableManager get localSettings =>
+      $$LocalSettingsTableTableManager(_db, _db.localSettings);
 }

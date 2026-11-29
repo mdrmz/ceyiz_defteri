@@ -1,17 +1,28 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../drift/database_provider.dart';
+import '../firebase/firebase_auth_repository.dart';
+import '../firebase/firestore_remote_store.dart';
+import '../models/app_user.dart';
 import '../models/budget_summary.dart';
 import '../models/item.dart';
 import '../models/item_category.dart';
 import '../models/item_photo.dart';
+import '../models/space_sharing.dart';
 import '../photos/photo_picker.dart';
 import '../photos/photo_storage.dart';
+import '../sync/remote_store.dart';
+import '../sync/sync_engine.dart';
 import '../templates/starter_list.dart';
+import 'auth_repository.dart';
 import 'budget_repository.dart';
 import 'category_repository.dart';
+import 'cloud_sharing_repository.dart';
 import 'drift_budget_repository.dart';
 import 'drift_category_repository.dart';
 import 'drift_item_repository.dart';
@@ -19,6 +30,7 @@ import 'drift_photo_repository.dart';
 import 'drift_space_repository.dart';
 import 'item_repository.dart';
 import 'photo_repository.dart';
+import 'sharing_repository.dart';
 import 'space_repository.dart';
 
 final spaceRepositoryProvider = Provider<SpaceRepository>(
@@ -62,29 +74,92 @@ final budgetRepositoryProvider = Provider<BudgetRepository>(
 /// override it to start from an empty list.
 final seedStarterItemsProvider = Provider<bool>((ref) => true);
 
-/// Id of the space the user is working in. Until sign-in (M5) this is the
-/// local space, created on first launch with the default categories and,
-/// unless [seedStarterItemsProvider] is false, their starter items.
-final currentSpaceIdProvider = FutureProvider<String>((ref) {
+/// Id of the space the screens show: the space joined with an invite code
+/// when one is selected, otherwise the home space. The home space is
+/// created on first launch with the default categories and, unless
+/// [seedStarterItemsProvider] is false, their starter items.
+final currentSpaceIdProvider = StreamProvider<String>((ref) async* {
   final l10n = lookupAppLocalizations(const Locale('tr'));
   final withItems = ref.watch(seedStarterItemsProvider);
-  return ref
-      .watch(spaceRepositoryProvider)
-      .ensureLocalSpace(
-        name: l10n.localSpaceName,
-        seeds: [
-          for (final category in starterCategories)
-            (
-              name: category.name(l10n),
-              icon: category.icon,
-              items: [
-                if (withItems)
-                  for (final item in category.items)
-                    (name: item.name(l10n), quantity: item.quantity),
-              ],
-            ),
-        ],
-      );
+  final spaces = ref.watch(spaceRepositoryProvider);
+  final homeId = await spaces.ensureLocalSpace(
+    name: l10n.localSpaceName,
+    seeds: [
+      for (final category in starterCategories)
+        (
+          name: category.name(l10n),
+          icon: category.icon,
+          items: [
+            if (withItems)
+              for (final item in category.items)
+                (name: item.name(l10n), quantity: item.quantity),
+          ],
+        ),
+    ],
+  );
+  yield* spaces.watchSelectedSpaceId().map((id) => id ?? homeId).distinct();
+});
+
+/// Whether Firebase started. `main` overrides it; without
+/// `google-services.json` it stays false and the app works offline only.
+final cloudReadyProvider = Provider<bool>((ref) => false);
+
+final authRepositoryProvider = Provider<AuthRepository>(
+  (ref) => ref.watch(cloudReadyProvider)
+      ? FirebaseAuthRepository(FirebaseAuth.instance, GoogleSignIn.instance)
+      : const UnavailableAuthRepository(),
+);
+
+final remoteStoreProvider = Provider<RemoteStore>(
+  (ref) => ref.watch(cloudReadyProvider)
+      ? FirestoreRemoteStore(FirebaseFirestore.instance)
+      : const UnavailableRemoteStore(),
+);
+
+/// The signed-in user, or null.
+final currentUserProvider = StreamProvider<AppUser?>(
+  (ref) => ref.watch(authRepositoryProvider).watchUser(),
+);
+
+final sharingRepositoryProvider = Provider<SharingRepository>(
+  (ref) => CloudSharingRepository(
+    database: ref.watch(appDatabaseProvider),
+    remote: ref.watch(remoteStoreProvider),
+    auth: ref.watch(authRepositoryProvider),
+    spaces: ref.watch(spaceRepositoryProvider),
+    isAvailable: ref.watch(cloudReadyProvider),
+  ),
+);
+
+/// Sharing state and members of the current space.
+final spaceSharingProvider = StreamProvider<SpaceSharing>((ref) async* {
+  final spaceId = await ref.watch(currentSpaceIdProvider.future);
+  yield* ref.watch(spaceRepositoryProvider).watchSharing(spaceId);
+});
+
+/// Syncs the current space while it is shared and its member is signed
+/// in. The app keeps this provider alive; null means nothing is synced.
+final syncEngineProvider = Provider<SyncEngine?>((ref) {
+  final userId = ref.watch(currentUserProvider.select((u) => u.value?.id));
+  final spaceId = ref.watch(currentSpaceIdProvider.select((s) => s.value));
+  final canSync = ref.watch(
+    spaceSharingProvider.select(
+      (s) =>
+          s.value != null &&
+          s.value!.isShared &&
+          s.value!.spaceId == spaceId &&
+          s.value!.members.any((m) => m.userId == userId),
+    ),
+  );
+  if (userId == null || spaceId == null || !canSync) return null;
+  final engine = SyncEngine(
+    database: ref.watch(appDatabaseProvider),
+    remote: ref.watch(remoteStoreProvider),
+    spaceId: spaceId,
+  );
+  engine.start();
+  ref.onDispose(engine.stop);
+  return engine;
 });
 
 final categoriesProvider = StreamProvider<List<ItemCategory>>((ref) async* {

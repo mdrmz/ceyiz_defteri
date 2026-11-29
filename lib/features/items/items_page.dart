@@ -12,6 +12,7 @@ import '../../data/models/item_category.dart';
 import '../../data/repository/providers.dart';
 import '../../l10n/app_localizations.dart';
 import 'mark_bought.dart';
+import 'photo_image.dart';
 
 /// Which items the list shows by purchase status.
 enum StatusFilter { all, planned, bought }
@@ -279,6 +280,12 @@ class _ItemTile extends ConsumerWidget {
     final theme = Theme.of(context);
     final bought = item.status == ItemStatus.bought;
     final price = bought ? item.paidPrice : item.plannedPrice;
+    final cover = ref.watch(
+      coverPhotosProvider.select((covers) => covers.value?[item.id]),
+    );
+    final priceText = Text(
+      price == null ? l10n.itemNoPrice : formatKurus(price),
+    );
     return ListTile(
       leading: Checkbox(
         key: ValueKey('item-bought-${item.id}'),
@@ -296,7 +303,27 @@ class _ItemTile extends ConsumerWidget {
             : null,
       ),
       subtitle: Text(l10n.itemQuantityValue(item.quantity)),
-      trailing: Text(price == null ? l10n.itemNoPrice : formatKurus(price)),
+      trailing: cover == null
+          ? priceText
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ClipRRect(
+                  key: ValueKey('item-cover-${item.id}'),
+                  borderRadius: BorderRadius.circular(8),
+                  child: SizedBox.square(
+                    dimension: 40,
+                    child: PhotoImage(
+                      photo: cover,
+                      cacheWidth: (40 * MediaQuery.devicePixelRatioOf(context))
+                          .round(),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                priceText,
+              ],
+            ),
       onTap: () => context.push(AppRoutes.itemDetail(item.id)),
     );
   }

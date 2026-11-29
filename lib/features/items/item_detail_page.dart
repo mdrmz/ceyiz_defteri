@@ -11,6 +11,7 @@ import '../../core/widgets/empty_state.dart';
 import '../../data/models/item.dart';
 import '../../data/repository/providers.dart';
 import '../../l10n/app_localizations.dart';
+import 'item_photos_section.dart';
 import 'mark_bought.dart';
 import 'price_search_sheet.dart';
 
@@ -118,6 +119,7 @@ class _ItemDetails extends ConsumerWidget {
             onPressed: () => showPriceSearchSheet(context, ref, item.name),
           ),
         ),
+        ItemPhotosSection(itemId: item.id),
         if (category.isNotEmpty)
           ListTile(
             leading: Icon(CategoryIcons.resolve(category.first.icon)),

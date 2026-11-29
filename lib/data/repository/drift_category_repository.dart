@@ -4,12 +4,14 @@ import '../../core/utils/id_generator.dart';
 import '../../core/utils/turkish_collation.dart';
 import '../drift/app_database.dart' as db;
 import '../models/item_category.dart';
+import '../photos/photo_storage.dart';
 import 'category_repository.dart';
 
 class DriftCategoryRepository implements CategoryRepository {
-  DriftCategoryRepository(this._db);
+  DriftCategoryRepository(this._db, {this._photoStorage});
 
   final db.AppDatabase _db;
+  final PhotoStorage? _photoStorage;
 
   static ItemCategory _toModel(db.Category row) => ItemCategory(
     id: row.id,
@@ -93,9 +95,13 @@ class DriftCategoryRepository implements CategoryRepository {
   }
 
   @override
-  Future<void> deleteCategory(String id) {
+  Future<void> deleteCategory(String id) async {
     final now = DateTime.now();
-    return _db.transaction(() async {
+    final paths = await _db.transaction(() async {
+      final photoPaths = await _db.softDeletePhotosOfItems(
+        (i) => i.categoryId.equals(id) & i.isDeleted.equals(false),
+        now,
+      );
       await (_db.update(_db.items)
             ..where((i) => i.categoryId.equals(id) & i.isDeleted.equals(false)))
           .write(
@@ -110,6 +116,10 @@ class DriftCategoryRepository implements CategoryRepository {
           updatedAt: Value(now),
         ),
       );
+      return photoPaths;
     });
+    for (final path in paths) {
+      await _photoStorage?.delete(path);
+    }
   }
 }

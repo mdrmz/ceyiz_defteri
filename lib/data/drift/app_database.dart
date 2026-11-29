@@ -38,4 +38,24 @@ class AppDatabase extends _$AppDatabase {
     final row = await query.getSingle();
     return row.read(sum) ?? 0;
   }
+
+  /// Soft deletes the non-deleted photos whose item matches [itemFilter]
+  /// and returns their local paths, so the caller can remove the files
+  /// after the transaction commits.
+  Future<List<String>> softDeletePhotosOfItems(
+    Expression<bool> Function($ItemsTable i) itemFilter,
+    DateTime now,
+  ) async {
+    final itemIds = selectOnly(items)
+      ..addColumns([items.id])
+      ..where(itemFilter(items));
+    final filter =
+        itemPhotos.itemId.isInQuery(itemIds) &
+        itemPhotos.isDeleted.equals(false);
+    final rows = await (select(itemPhotos)..where((_) => filter)).get();
+    await (update(itemPhotos)..where((_) => filter)).write(
+      ItemPhotosCompanion(isDeleted: const Value(true), updatedAt: Value(now)),
+    );
+    return [for (final row in rows) ?row.localPath];
+  }
 }

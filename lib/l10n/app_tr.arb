@@ -282,5 +282,34 @@
   "siteAkakce": "Akakçe",
   "siteCimri": "Cimri",
   "siteTrendyol": "Trendyol",
-  "siteHepsiburada": "Hepsiburada"
+  "siteHepsiburada": "Hepsiburada",
+  "itemPhotosTitle": "Fotoğraflar",
+  "photosEmpty": "Henüz fotoğraf yok.",
+  "photoAdd": "Fotoğraf ekle",
+  "photoFromCamera": "Kamerayla çek",
+  "photoFromGallery": "Galeriden seç",
+  "photoOpen": "Fotoğrafı aç",
+  "photoAddFailed": "Fotoğraf eklenemedi.",
+  "photoLimitReached": "Bir eşyaya en fazla {max} fotoğraf eklenebilir.",
+  "@photoLimitReached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "photoViewerTitle": "{index} / {count}",
+  "@photoViewerTitle": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoDeleteTitle": "Fotoğraf silinsin mi?",
+  "photoDeleteMessage": "Bu fotoğraf eşyadan kaldırılacak.",
+  "photoDeleted": "Fotoğraf silindi."
 }

@@ -11,7 +11,9 @@ import '../../core/widgets/empty_state.dart';
 import '../../data/models/item.dart';
 import '../../data/repository/providers.dart';
 import '../../l10n/app_localizations.dart';
+import 'item_photos_section.dart';
 import 'mark_bought.dart';
+import 'price_search_sheet.dart';
 
 class ItemDetailPage extends ConsumerWidget {
   const ItemDetailPage({super.key, required this.itemId});
@@ -108,6 +110,16 @@ class _ItemDetails extends ConsumerWidget {
                   onPressed: () => toggleItemBought(context, ref, item),
                 ),
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: OutlinedButton.icon(
+            key: const ValueKey('item-price-search'),
+            icon: const Icon(Icons.travel_explore),
+            label: Text(l10n.priceSearchButton),
+            onPressed: () => showPriceSearchSheet(context, ref, item.name),
+          ),
+        ),
+        ItemPhotosSection(itemId: item.id),
         if (category.isNotEmpty)
           ListTile(
             leading: Icon(CategoryIcons.resolve(category.first.icon)),

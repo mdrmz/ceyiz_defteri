@@ -1018,6 +1018,126 @@ abstract class AppLocalizations {
   /// **'Hazır listedeki tüm eşyalar zaten listende.'**
   String get starterListAllAdded;
 
+  /// No description provided for @priceSearchButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'En ucuzunu bul'**
+  String get priceSearchButton;
+
+  /// No description provided for @priceSearchTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{name}\" için fiyat karşılaştır'**
+  String priceSearchTitle(String name);
+
+  /// No description provided for @priceSearchHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçtiğiniz sitede arama tarayıcıda açılır.'**
+  String get priceSearchHint;
+
+  /// No description provided for @priceSearchFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı açılamadı.'**
+  String get priceSearchFailed;
+
+  /// No description provided for @siteAkakce.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akakçe'**
+  String get siteAkakce;
+
+  /// No description provided for @siteCimri.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cimri'**
+  String get siteCimri;
+
+  /// No description provided for @siteTrendyol.
+  ///
+  /// In tr, this message translates to:
+  /// **'Trendyol'**
+  String get siteTrendyol;
+
+  /// No description provided for @siteHepsiburada.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsiburada'**
+  String get siteHepsiburada;
+
+  /// No description provided for @itemPhotosTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflar'**
+  String get itemPhotosTitle;
+
+  /// No description provided for @photosEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz fotoğraf yok.'**
+  String get photosEmpty;
+
+  /// No description provided for @photoAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf ekle'**
+  String get photoAdd;
+
+  /// No description provided for @photoFromCamera.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamerayla çek'**
+  String get photoFromCamera;
+
+  /// No description provided for @photoFromGallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Galeriden seç'**
+  String get photoFromGallery;
+
+  /// No description provided for @photoOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafı aç'**
+  String get photoOpen;
+
+  /// No description provided for @photoAddFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf eklenemedi.'**
+  String get photoAddFailed;
+
+  /// No description provided for @photoLimitReached.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir eşyaya en fazla {max} fotoğraf eklenebilir.'**
+  String photoLimitReached(int max);
+
+  /// No description provided for @photoViewerTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{index} / {count}'**
+  String photoViewerTitle(int index, int count);
+
+  /// No description provided for @photoDeleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf silinsin mi?'**
+  String get photoDeleteTitle;
+
+  /// No description provided for @photoDeleteMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu fotoğraf eşyadan kaldırılacak.'**
+  String get photoDeleteMessage;
+
+  /// No description provided for @photoDeleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf silindi.'**
+  String get photoDeleted;
+
   /// No description provided for @itemsHeaderTitle.
   ///
   /// In tr, this message translates to:

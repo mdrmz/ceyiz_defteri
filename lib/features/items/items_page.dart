@@ -15,6 +15,7 @@ import '../../data/models/item_category.dart';
 import '../../data/repository/providers.dart';
 import '../../l10n/app_localizations.dart';
 import 'mark_bought.dart';
+import 'photo_image.dart';
 
 /// Which items the list shows by purchase status.
 enum StatusFilter { all, planned, bought }
@@ -335,6 +336,9 @@ class _ItemCard extends ConsumerWidget {
     final bought = item.status == ItemStatus.bought;
     final price = bought ? item.paidPrice : item.plannedPrice;
     final note = item.note;
+    final cover = ref.watch(
+      coverPhotosProvider.select((covers) => covers.value?[item.id]),
+    );
 
     return StitchedCard(
       faded: bought,
@@ -378,6 +382,21 @@ class _ItemCard extends ConsumerWidget {
               ],
             ),
           ),
+          if (cover != null) ...[
+            const SizedBox(width: 10),
+            ClipRRect(
+              key: ValueKey('item-cover-${item.id}'),
+              borderRadius: BorderRadius.circular(10),
+              child: SizedBox.square(
+                dimension: 42,
+                child: PhotoImage(
+                  photo: cover,
+                  cacheWidth: (42 * MediaQuery.devicePixelRatioOf(context))
+                      .round(),
+                ),
+              ),
+            ),
+          ],
           const SizedBox(width: 12),
           Text(
             price == null ? l10n.itemNoPrice : formatKurus(price),

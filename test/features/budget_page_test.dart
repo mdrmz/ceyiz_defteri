@@ -1,3 +1,5 @@
+import 'package:ceyiz_defteri/core/widgets/sandik_nav_bar.dart';
+import 'package:ceyiz_defteri/core/widgets/ceyiz_components.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,7 +9,7 @@ import '../helpers/test_app.dart';
 Future<void> openBudget(WidgetTester tester) async {
   await tester.tap(
     find.descendant(
-      of: find.byType(NavigationBar),
+      of: find.byType(SandikNavBar),
       matching: find.text('Bütçe'),
     ),
   );
@@ -17,7 +19,7 @@ Future<void> openBudget(WidgetTester tester) async {
 Future<void> openItems(WidgetTester tester) async {
   await tester.tap(
     find.descendant(
-      of: find.byType(NavigationBar),
+      of: find.byType(SandikNavBar),
       matching: find.text('Eşyalar'),
     ),
   );
@@ -35,8 +37,8 @@ Future<void> setBudget(WidgetTester tester, String amount) async {
 Future<void> markBought(WidgetTester tester, String name, String price) async {
   await tester.tap(
     find.descendant(
-      of: find.widgetWithText(ListTile, name),
-      matching: find.byType(Checkbox),
+      of: find.widgetWithText(StitchedCard, name),
+      matching: find.byType(HeartCheck),
     ),
   );
   await tester.pumpAndSettle();
@@ -103,6 +105,7 @@ void main() {
     expect(find.byKey(const ValueKey('budget-warning')), findsNothing);
 
     // Only categories with items are listed.
+    await tester.scrollUntilVisible(find.text('1/2 alındı'), 200);
     expect(find.text('1/2 alındı'), findsOneWidget);
     expect(find.text('Ödenen ₺2.800,00 · Planlanan ₺5.000,00'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('0/1 alındı'), 200);

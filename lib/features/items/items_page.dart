@@ -4,9 +4,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/category_icons.dart';
 import '../../core/router/app_router.dart';
+import '../../core/theme/ceyiz_palette.dart';
 import '../../core/utils/money.dart';
 import '../../core/widgets/async_value_view.dart';
+import '../../core/widgets/ceyiz_components.dart';
 import '../../core/widgets/empty_state.dart';
+import '../../core/widgets/sandik_header.dart';
 import '../../data/models/item.dart';
 import '../../data/models/item_category.dart';
 import '../../data/repository/providers.dart';
@@ -34,87 +37,146 @@ class _ItemsPageState extends ConsumerState<ItemsPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final categories = ref.watch(categoriesProvider);
+    final items = ref.watch(itemsProvider);
     final hasCategories = categories.value?.isNotEmpty ?? false;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.navItems),
-        actions: [
-          IconButton(
-            key: const ValueKey('open-starter-list'),
-            tooltip: l10n.starterListOpen,
-            icon: const Icon(Icons.playlist_add),
-            onPressed: () => context.push(AppRoutes.starterList),
-          ),
-        ],
-      ),
       floatingActionButton: hasCategories
           ? FloatingActionButton(
               heroTag: 'items-fab',
               tooltip: l10n.itemAdd,
               onPressed: () =>
                   context.push(AppRoutes.newItemIn(_categoryFilter)),
-              child: const Icon(Icons.add),
+              child: const Icon(Icons.add_rounded, size: 30),
             )
           : null,
-      body: AsyncValueView(
-        value: categories,
-        data: (categories) {
-          if (categories.isEmpty) {
-            return EmptyState(
-              icon: Icons.category,
-              message: l10n.itemsNeedCategory,
-              action: const _StarterListButton(),
-            );
-          }
-          // Drop a filter whose category was deleted.
-          final filter = categories.any((c) => c.id == _categoryFilter)
-              ? _categoryFilter
-              : null;
-          return AsyncValueView(
-            value: ref.watch(itemsProvider),
-            data: (items) => items.isEmpty
-                ? EmptyState(
-                    icon: Icons.checklist,
-                    message: l10n.itemsEmpty,
-                    action: const _StarterListButton(),
-                  )
-                : Column(
-                    children: [
-                      _StatusFilterBar(
-                        selected: _statusFilter,
-                        onSelected: (value) =>
-                            setState(() => _statusFilter = value),
-                      ),
-                      _CategoryFilterBar(
-                        categories: categories,
-                        selected: filter,
-                        onSelected: (id) =>
-                            setState(() => _categoryFilter = id),
-                      ),
-                      Expanded(
-                        child: _GroupedItemList(
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(child: _ItemsHeader(items: items.value)),
+          ...AsyncValueView.slivers(
+            value: categories,
+            data: (categories) {
+              if (categories.isEmpty) {
+                return [
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: EmptyState(
+                      icon: Icons.category,
+                      showChest: true,
+                      title: l10n.itemsNoCategoryTitle,
+                      message: l10n.itemsNeedCategory,
+                      action: const _StarterListButton(),
+                    ),
+                  ),
+                ];
+              }
+              // Drop a filter whose category was deleted.
+              final filter = categories.any((c) => c.id == _categoryFilter)
+                  ? _categoryFilter
+                  : null;
+              return AsyncValueView.slivers(
+                value: items,
+                data: (items) => items.isEmpty
+                    ? [
+                        SliverFillRemaining(
+                          hasScrollBody: false,
+                          child: EmptyState(
+                            icon: Icons.checklist,
+                            showChest: true,
+                            title: l10n.itemsEmptyTitle,
+                            message: l10n.itemsEmpty,
+                            action: const _StarterListButton(),
+                          ),
+                        ),
+                      ]
+                    : [
+                        SliverToBoxAdapter(
+                          child: _StatusFilterBar(
+                            selected: _statusFilter,
+                            onSelected: (value) =>
+                                setState(() => _statusFilter = value),
+                          ),
+                        ),
+                        SliverToBoxAdapter(
+                          child: _CategoryFilterBar(
+                            categories: categories,
+                            selected: filter,
+                            onSelected: (id) =>
+                                setState(() => _categoryFilter = id),
+                          ),
+                        ),
+                        ..._groupedItems(
+                          context,
                           categories: [
                             for (final c in categories)
                               if (filter == null || c.id == filter) c,
                           ],
-                          items: [
-                            for (final item in items)
-                              if (_matchesStatus(item)) item,
-                          ],
-                          emptyMessage:
-                              filter == null &&
-                                  _statusFilter == StatusFilter.all
-                              ? l10n.itemsEmpty
-                              : l10n.itemsEmptyForFilter,
+                          allItems: items,
                         ),
-                      ),
-                    ],
-                  ),
-          );
-        },
+                      ],
+              );
+            },
+          ),
+        ],
       ),
     );
+  }
+
+  List<Widget> _groupedItems(
+    BuildContext context, {
+    required List<ItemCategory> categories,
+    required List<Item> allItems,
+  }) {
+    final l10n = AppLocalizations.of(context);
+    final byCategory = <String, List<Item>>{};
+    final boughtIn = <String, int>{};
+    final totalIn = <String, int>{};
+    for (final item in allItems) {
+      totalIn.update(item.categoryId, (n) => n + 1, ifAbsent: () => 1);
+      if (item.status == ItemStatus.bought) {
+        boughtIn.update(item.categoryId, (n) => n + 1, ifAbsent: () => 1);
+      }
+      if (_matchesStatus(item)) {
+        byCategory.putIfAbsent(item.categoryId, () => []).add(item);
+      }
+    }
+    final groups = [
+      for (final c in categories)
+        if (byCategory[c.id] case final groupItems?) (c, groupItems),
+    ];
+    if (groups.isEmpty) {
+      return [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: EmptyState(
+            icon: Icons.search_off_rounded,
+            title: l10n.itemsFilterEmptyTitle,
+            message: l10n.itemsEmptyForFilter,
+          ),
+        ),
+      ];
+    }
+    return [
+      SliverPadding(
+        padding: const EdgeInsets.only(bottom: 104),
+        sliver: SliverList.list(
+          children: [
+            for (final (category, groupItems) in groups) ...[
+              SectionTitle(
+                title: category.name,
+                icon: CategoryIcons.resolve(category.icon),
+                trailing: l10n.budgetBoughtCount(
+                  boughtIn[category.id] ?? 0,
+                  totalIn[category.id] ?? 0,
+                ),
+              ),
+              for (final item in groupItems)
+                _ItemCard(key: ValueKey('item-${item.id}'), item: item),
+            ],
+          ],
+        ),
+      ),
+    ];
   }
 
   bool _matchesStatus(Item item) => switch (_statusFilter) {
@@ -124,14 +186,70 @@ class _ItemsPageState extends ConsumerState<ItemsPage> {
   };
 }
 
+/// Chest-lid header with how full the trousseau is.
+class _ItemsHeader extends ConsumerWidget {
+  const _ItemsHeader({required this.items});
+
+  final List<Item>? items;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final p = CeyizPalette.of(context);
+    final theme = Theme.of(context);
+    final all = items ?? const <Item>[];
+    final bought = all.where((i) => i.status == ItemStatus.bought).length;
+    final ratio = all.isEmpty ? 0.0 : bought / all.length;
+    final spent = ref.watch(budgetSummaryProvider).value?.totals.spent ?? 0;
+    final small = theme.textTheme.labelMedium?.copyWith(color: p.onHeaderMuted);
+
+    return SandikHeader(
+      title: l10n.itemsHeaderTitle,
+      titleAccent: l10n.itemsHeaderFilled((ratio * 100).round()),
+      actions: [
+        HeaderAction(
+          key: const ValueKey('open-starter-list'),
+          tooltip: l10n.starterListOpen,
+          icon: Icons.auto_awesome_outlined,
+          onPressed: () => context.push(AppRoutes.starterList),
+        ),
+      ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.itemsHeaderProgress(bought, all.length),
+                  style: small,
+                ),
+              ),
+              Text(
+                l10n.itemsHeaderSpent(formatKurus(spent)),
+                style: small?.copyWith(color: p.brassLight),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          BrassProgress(
+            value: ratio,
+            trackColor: Colors.white.withValues(alpha: .16),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _StarterListButton extends StatelessWidget {
   const _StarterListButton();
 
   @override
   Widget build(BuildContext context) {
-    return FilledButton.tonalIcon(
+    return FilledButton.icon(
       onPressed: () => context.push(AppRoutes.starterList),
-      icon: const Icon(Icons.playlist_add),
+      icon: const Icon(Icons.auto_awesome_outlined),
       label: Text(AppLocalizations.of(context).starterListOpen),
     );
   }
@@ -147,23 +265,16 @@ class _StatusFilterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      child: SegmentedButton<StatusFilter>(
+      padding: const EdgeInsets.fromLTRB(16, 2, 16, 0),
+      child: PillSwitch<StatusFilter>(
         key: const ValueKey('status-filter'),
-        showSelectedIcon: false,
-        segments: [
-          ButtonSegment(value: StatusFilter.all, label: Text(l10n.filterAll)),
-          ButtonSegment(
-            value: StatusFilter.planned,
-            label: Text(l10n.statusPlanned),
-          ),
-          ButtonSegment(
-            value: StatusFilter.bought,
-            label: Text(l10n.statusBought),
-          ),
+        options: [
+          (StatusFilter.all, l10n.filterAll),
+          (StatusFilter.planned, l10n.statusPlanned),
+          (StatusFilter.bought, l10n.statusBought),
         ],
-        selected: {selected},
-        onSelectionChanged: (values) => onSelected(values.single),
+        selected: selected,
+        onSelected: onSelected,
       ),
     );
   }
@@ -184,93 +295,36 @@ class _CategoryFilterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return SizedBox(
-      height: 56,
+      height: 58,
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: FilterChip(
-              label: Text(l10n.filterAll),
-              selected: selected == null,
-              onSelected: (_) => onSelected(null),
-            ),
+          StitchChip(
+            key: const ValueKey('category-filter-all'),
+            label: l10n.filterAll,
+            selected: selected == null,
+            onTap: () => onSelected(null),
           ),
-          for (final category in categories)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: FilterChip(
-                label: Text(category.name),
-                selected: selected == category.id,
-                onSelected: (isSelected) =>
-                    onSelected(isSelected ? category.id : null),
-              ),
+          for (final category in categories) ...[
+            const SizedBox(width: 8),
+            StitchChip(
+              key: ValueKey('category-filter-${category.id}'),
+              label: category.name,
+              icon: CategoryIcons.resolve(category.icon),
+              selected: selected == category.id,
+              onTap: () =>
+                  onSelected(selected == category.id ? null : category.id),
             ),
+          ],
         ],
       ),
     );
   }
 }
 
-class _GroupedItemList extends StatelessWidget {
-  const _GroupedItemList({
-    required this.categories,
-    required this.items,
-    required this.emptyMessage,
-  });
-
-  final List<ItemCategory> categories;
-  final List<Item> items;
-  final String emptyMessage;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final byCategory = <String, List<Item>>{};
-    for (final item in items) {
-      byCategory.putIfAbsent(item.categoryId, () => []).add(item);
-    }
-    final groups = [
-      for (final c in categories)
-        if (byCategory[c.id] case final groupItems?) (c, groupItems),
-    ];
-    if (groups.isEmpty) {
-      return EmptyState(icon: Icons.checklist, message: emptyMessage);
-    }
-
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 88),
-      children: [
-        for (final (category, groupItems) in groups) ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-            child: Row(
-              children: [
-                Icon(
-                  CategoryIcons.resolve(category.icon),
-                  size: 18,
-                  color: theme.colorScheme.primary,
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  category.name,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: theme.colorScheme.primary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          for (final item in groupItems) _ItemTile(item: item),
-        ],
-      ],
-    );
-  }
-}
-
-class _ItemTile extends ConsumerWidget {
-  const _ItemTile({required this.item});
+class _ItemCard extends ConsumerWidget {
+  const _ItemCard({super.key, required this.item});
 
   final Item item;
 
@@ -278,53 +332,87 @@ class _ItemTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final p = CeyizPalette.of(context);
     final bought = item.status == ItemStatus.bought;
     final price = bought ? item.paidPrice : item.plannedPrice;
+    final note = item.note;
     final cover = ref.watch(
       coverPhotosProvider.select((covers) => covers.value?[item.id]),
     );
-    final priceText = Text(
-      price == null ? l10n.itemNoPrice : formatKurus(price),
-    );
-    return ListTile(
-      leading: Checkbox(
-        key: ValueKey('item-bought-${item.id}'),
-        value: bought,
-        semanticLabel: bought ? l10n.itemMarkPlanned : l10n.itemMarkBought,
-        onChanged: (_) => toggleItemBought(context, ref, item),
-      ),
-      title: Text(
-        item.name,
-        style: bought
-            ? TextStyle(
-                decoration: TextDecoration.lineThrough,
-                color: theme.colorScheme.onSurfaceVariant,
-              )
-            : null,
-      ),
-      subtitle: Text(l10n.itemQuantityValue(item.quantity)),
-      trailing: cover == null
-          ? priceText
-          : Row(
-              mainAxisSize: MainAxisSize.min,
+
+    return StitchedCard(
+      faded: bought,
+      padding: const EdgeInsets.fromLTRB(4, 6, 16, 6),
+      onTap: () => context.push(AppRoutes.itemDetail(item.id)),
+      child: Row(
+        children: [
+          HeartCheck(
+            key: ValueKey('item-bought-${item.id}'),
+            value: bought,
+            semanticLabel: bought ? l10n.itemMarkPlanned : l10n.itemMarkBought,
+            onChanged: (_) => toggleItemBought(context, ref, item),
+          ),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ClipRRect(
-                  key: ValueKey('item-cover-${item.id}'),
-                  borderRadius: BorderRadius.circular(8),
-                  child: SizedBox.square(
-                    dimension: 40,
-                    child: PhotoImage(
-                      photo: cover,
-                      cacheWidth: (40 * MediaQuery.devicePixelRatioOf(context))
-                          .round(),
-                    ),
+                Text(
+                  item.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: bought ? p.inkSoft : p.ink,
+                    decoration: bought ? TextDecoration.lineThrough : null,
+                    decorationColor: p.brass,
+                    decorationThickness: 2,
                   ),
                 ),
-                const SizedBox(width: 12),
-                priceText,
+                const SizedBox(height: 2),
+                Text(
+                  [
+                    l10n.itemQuantityValue(item.quantity),
+                    if (note != null && note.isNotEmpty) note,
+                  ].join(' · '),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(color: p.inkSoft),
+                ),
               ],
             ),
-      onTap: () => context.push(AppRoutes.itemDetail(item.id)),
+          ),
+          if (cover != null) ...[
+            const SizedBox(width: 10),
+            ClipRRect(
+              key: ValueKey('item-cover-${item.id}'),
+              borderRadius: BorderRadius.circular(10),
+              child: SizedBox.square(
+                dimension: 42,
+                child: PhotoImage(
+                  photo: cover,
+                  cacheWidth: (42 * MediaQuery.devicePixelRatioOf(context))
+                      .round(),
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(width: 12),
+          Text(
+            price == null ? l10n.itemNoPrice : formatKurus(price),
+            style: price == null
+                ? theme.textTheme.bodySmall?.copyWith(
+                    color: p.inkSoft,
+                    fontStyle: FontStyle.italic,
+                  )
+                : theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: bought ? p.inkSoft : p.accent,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+          ),
+        ],
+      ),
     );
   }
 }

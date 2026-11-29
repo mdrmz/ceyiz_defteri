@@ -594,4 +594,95 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get photoDeleted => 'Fotoğraf silindi.';
+
+  @override
+  String get itemsHeaderTitle => 'Sandığım';
+
+  @override
+  String itemsHeaderFilled(int percent) {
+    return '%$percent dolu';
+  }
+
+  @override
+  String itemsHeaderProgress(int bought, int total) {
+    return '$bought / $total eşya alındı';
+  }
+
+  @override
+  String itemsHeaderSpent(String amount) {
+    return '$amount harcandı';
+  }
+
+  @override
+  String get itemsEmptyTitle => 'Sandığın seni bekliyor';
+
+  @override
+  String get itemsNoCategoryTitle => 'Önce bir kategori aç';
+
+  @override
+  String get categoriesHeaderTitle => 'Odalar ve';
+
+  @override
+  String get categoriesHeaderAccent => 'kategoriler';
+
+  @override
+  String categoriesHeaderSummary(int categories, int items) {
+    String _temp0 = intl.Intl.pluralLogic(
+      categories,
+      locale: localeName,
+      other: '$categories kategori',
+      zero: 'Henüz kategori yok',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      items,
+      locale: localeName,
+      other: '$items eşya',
+      zero: 'eşya yok',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get budgetHeaderTitle => 'Çeyiz';
+
+  @override
+  String get budgetHeaderAccent => 'bütçesi';
+
+  @override
+  String budgetUsedPercent(int percent) {
+    return 'Bütçenin %$percent kadarı kullanıldı';
+  }
+
+  @override
+  String get budgetDetailsTitle => 'Hesap dökümü';
+
+  @override
+  String get sharingHeaderTitle => 'Birlikte';
+
+  @override
+  String get sharingHeaderAccent => 'hazırlayın';
+
+  @override
+  String get sharingEmptyTitle => 'Ortak sandık yakında';
+
+  @override
+  String get itemsFilterEmptyTitle => 'Burada eşya yok';
+
+  @override
+  String get sharingYou => 'Sen';
+
+  @override
+  String get sharingPartner => 'Eşin';
+
+  @override
+  String get sharingFeaturesTitle => 'Geldiğinde neler olacak';
+
+  @override
+  String get sharingFeatureInvite => 'Davet koduyla aynı sandığa katılın';
+
+  @override
+  String get sharingFeatureSync => 'Eşyaları ve fiyatları birlikte güncelleyin';
+
+  @override
+  String get sharingFeatureSeen => 'Kimin neyi aldığını anında görün';
 }

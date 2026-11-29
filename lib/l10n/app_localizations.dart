@@ -1137,6 +1137,144 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Fotoğraf silindi.'**
   String get photoDeleted;
+
+  /// No description provided for @itemsHeaderTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sandığım'**
+  String get itemsHeaderTitle;
+
+  /// No description provided for @itemsHeaderFilled.
+  ///
+  /// In tr, this message translates to:
+  /// **'%{percent} dolu'**
+  String itemsHeaderFilled(int percent);
+
+  /// No description provided for @itemsHeaderProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{bought} / {total} eşya alındı'**
+  String itemsHeaderProgress(int bought, int total);
+
+  /// No description provided for @itemsHeaderSpent.
+  ///
+  /// In tr, this message translates to:
+  /// **'{amount} harcandı'**
+  String itemsHeaderSpent(String amount);
+
+  /// No description provided for @itemsEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sandığın seni bekliyor'**
+  String get itemsEmptyTitle;
+
+  /// No description provided for @itemsNoCategoryTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce bir kategori aç'**
+  String get itemsNoCategoryTitle;
+
+  /// No description provided for @categoriesHeaderTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odalar ve'**
+  String get categoriesHeaderTitle;
+
+  /// No description provided for @categoriesHeaderAccent.
+  ///
+  /// In tr, this message translates to:
+  /// **'kategoriler'**
+  String get categoriesHeaderAccent;
+
+  /// No description provided for @categoriesHeaderSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'{categories, plural, =0{Henüz kategori yok} other{{categories} kategori}} · {items, plural, =0{eşya yok} other{{items} eşya}}'**
+  String categoriesHeaderSummary(int categories, int items);
+
+  /// No description provided for @budgetHeaderTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çeyiz'**
+  String get budgetHeaderTitle;
+
+  /// No description provided for @budgetHeaderAccent.
+  ///
+  /// In tr, this message translates to:
+  /// **'bütçesi'**
+  String get budgetHeaderAccent;
+
+  /// No description provided for @budgetUsedPercent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütçenin %{percent} kadarı kullanıldı'**
+  String budgetUsedPercent(int percent);
+
+  /// No description provided for @budgetDetailsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap dökümü'**
+  String get budgetDetailsTitle;
+
+  /// No description provided for @sharingHeaderTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte'**
+  String get sharingHeaderTitle;
+
+  /// No description provided for @sharingHeaderAccent.
+  ///
+  /// In tr, this message translates to:
+  /// **'hazırlayın'**
+  String get sharingHeaderAccent;
+
+  /// No description provided for @sharingEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak sandık yakında'**
+  String get sharingEmptyTitle;
+
+  /// No description provided for @itemsFilterEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada eşya yok'**
+  String get itemsFilterEmptyTitle;
+
+  /// No description provided for @sharingYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen'**
+  String get sharingYou;
+
+  /// No description provided for @sharingPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşin'**
+  String get sharingPartner;
+
+  /// No description provided for @sharingFeaturesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geldiğinde neler olacak'**
+  String get sharingFeaturesTitle;
+
+  /// No description provided for @sharingFeatureInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet koduyla aynı sandığa katılın'**
+  String get sharingFeatureInvite;
+
+  /// No description provided for @sharingFeatureSync.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşyaları ve fiyatları birlikte güncelleyin'**
+  String get sharingFeatureSync;
+
+  /// No description provided for @sharingFeatureSeen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kimin neyi aldığını anında görün'**
+  String get sharingFeatureSeen;
 }
 
 class _AppLocalizationsDelegate

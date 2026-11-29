@@ -28,6 +28,7 @@ class CategoriesPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navCategories)),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'categories-fab',
         tooltip: l10n.categoryAdd,
         onPressed: () => _add(context, ref),
         child: const Icon(Icons.add),

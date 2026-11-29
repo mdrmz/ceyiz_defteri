@@ -22,6 +22,6 @@ Future<void> addItem(
   }
   await fill(tester, 'item-quantity', quantity);
   await fill(tester, 'item-planned-price', planned);
-  await tester.tap(find.text('Kaydet'));
+  await tester.tap(find.widgetWithText(FilledButton, 'Kaydet'));
   await tester.pumpAndSettle();
 }

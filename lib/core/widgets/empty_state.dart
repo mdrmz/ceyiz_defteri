@@ -1,10 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, required this.icon, required this.message});
+  const EmptyState({
+    super.key,
+    required this.icon,
+    required this.message,
+    this.action,
+  });
 
   final IconData icon;
   final String message;
+
+  /// Optional button shown under the message.
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +30,10 @@ class EmptyState extends StatelessWidget {
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyLarge,
             ),
+            if (action case final action?) ...[
+              const SizedBox(height: 16),
+              action,
+            ],
           ],
         ),
       ),

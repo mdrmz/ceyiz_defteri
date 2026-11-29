@@ -6,6 +6,7 @@ import '../drift/database_provider.dart';
 import '../models/budget_summary.dart';
 import '../models/item.dart';
 import '../models/item_category.dart';
+import '../templates/starter_list.dart';
 import 'budget_repository.dart';
 import 'category_repository.dart';
 import 'drift_budget_repository.dart';
@@ -31,21 +32,31 @@ final budgetRepositoryProvider = Provider<BudgetRepository>(
   (ref) => DriftBudgetRepository(ref.watch(appDatabaseProvider)),
 );
 
+/// Whether a new space starts with the starter list's items. Tests
+/// override it to start from an empty list.
+final seedStarterItemsProvider = Provider<bool>((ref) => true);
+
 /// Id of the space the user is working in. Until sign-in (M5) this is the
-/// local space, created with default categories on first launch.
+/// local space, created on first launch with the default categories and,
+/// unless [seedStarterItemsProvider] is false, their starter items.
 final currentSpaceIdProvider = FutureProvider<String>((ref) {
   final l10n = lookupAppLocalizations(const Locale('tr'));
+  final withItems = ref.watch(seedStarterItemsProvider);
   return ref
       .watch(spaceRepositoryProvider)
       .ensureLocalSpace(
         name: l10n.localSpaceName,
         seeds: [
-          (name: l10n.seedCategoryKitchen, icon: 'kitchen'),
-          (name: l10n.seedCategoryBedroom, icon: 'bed'),
-          (name: l10n.seedCategoryBathroom, icon: 'bathtub'),
-          (name: l10n.seedCategoryLivingRoom, icon: 'weekend'),
-          (name: l10n.seedCategoryElectronics, icon: 'tv'),
-          (name: l10n.seedCategoryTextile, icon: 'checkroom'),
+          for (final category in starterCategories)
+            (
+              name: category.name(l10n),
+              icon: category.icon,
+              items: [
+                if (withItems)
+                  for (final item in category.items)
+                    (name: item.name(l10n), quantity: item.quantity),
+              ],
+            ),
         ],
       );
 });

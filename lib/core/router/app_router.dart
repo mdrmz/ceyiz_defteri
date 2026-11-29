@@ -7,6 +7,7 @@ import '../../features/categories/categories_page.dart';
 import '../../features/items/item_detail_page.dart';
 import '../../features/items/item_form_page.dart';
 import '../../features/items/items_page.dart';
+import '../../features/items/starter_list_page.dart';
 import '../../features/sharing/sharing_page.dart';
 import '../widgets/app_shell.dart';
 
@@ -17,6 +18,7 @@ abstract final class AppRoutes {
   static const sharing = '/sharing';
 
   static const newItem = '$items/new';
+  static const starterList = '$items/starter';
 
   static String newItemIn(String? categoryId) => categoryId == null
       ? newItem
@@ -45,7 +47,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.items,
                 builder: (context, state) => const ItemsPage(),
                 routes: [
-                  // Declared before ':id' so "new" is not read as an id.
+                  // Declared before ':id' so "new" and "starter" are not
+                  // read as ids.
+                  GoRoute(
+                    path: 'starter',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (context, state) => const StarterListPage(),
+                  ),
                   GoRoute(
                     path: 'new',
                     parentNavigatorKey: _rootNavigatorKey,

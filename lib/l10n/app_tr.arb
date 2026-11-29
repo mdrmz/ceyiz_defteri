@@ -178,5 +178,94 @@
         "type": "String"
       }
     }
-  }
+  },
+  "starterItemCookwareSet": "Tencere seti",
+  "starterItemPanSet": "Tava seti",
+  "starterItemPressureCooker": "Düdüklü tencere",
+  "starterItemCutlerySet": "Çatal bıçak kaşık takımı",
+  "starterItemDinnerSet": "Yemek takımı",
+  "starterItemBreakfastSet": "Kahvaltı takımı",
+  "starterItemTeaSet": "Çay takımı",
+  "starterItemCoffeeCupSet": "Türk kahvesi fincan takımı",
+  "starterItemGlassSet": "Su bardağı takımı",
+  "starterItemTeapot": "Çaydanlık",
+  "starterItemStorageContainers": "Saklama kabı seti",
+  "starterItemBakingDishSet": "Fırın kabı seti",
+  "starterItemKnifeSet": "Bıçak seti",
+  "starterItemCuttingBoard": "Kesme tahtası",
+  "starterItemSpiceRack": "Baharatlık seti",
+  "starterItemMattress": "Yatak",
+  "starterItemBedBase": "Baza ve başlık",
+  "starterItemWardrobe": "Gardırop",
+  "starterItemDresser": "Şifonyer",
+  "starterItemDuvetCoverSet": "Nevresim takımı",
+  "starterItemDuvet": "Yorgan",
+  "starterItemPillow": "Yastık",
+  "starterItemBlanket": "Battaniye",
+  "starterItemCoverlet": "Pike",
+  "starterItemBedspread": "Yatak örtüsü",
+  "starterItemMattressProtector": "Alez",
+  "starterItemBedsideLamp": "Gece lambası",
+  "starterItemBathrobeSet": "Bornoz seti",
+  "starterItemTowelSet": "Havlu seti",
+  "starterItemBathMatSet": "Banyo paspası seti",
+  "starterItemBathAccessorySet": "Banyo aksesuar seti",
+  "starterItemLaundryBasket": "Kirli sepeti",
+  "starterItemBathCabinet": "Banyo dolabı",
+  "starterItemShowerCurtain": "Duş perdesi",
+  "starterItemScale": "Tartı",
+  "starterItemSofaSet": "Koltuk takımı",
+  "starterItemDiningTable": "Yemek masası ve sandalyeler",
+  "starterItemCoffeeTableSet": "Sehpa takımı",
+  "starterItemTvUnit": "TV ünitesi",
+  "starterItemRug": "Halı",
+  "starterItemChandelier": "Avize",
+  "starterItemCurtain": "Fon perde",
+  "starterItemBookcase": "Kitaplık",
+  "starterItemDecor": "Dekoratif obje",
+  "starterItemFridge": "Buzdolabı",
+  "starterItemWashingMachine": "Çamaşır makinesi",
+  "starterItemDishwasher": "Bulaşık makinesi",
+  "starterItemOven": "Fırın",
+  "starterItemHob": "Ocak",
+  "starterItemTelevision": "Televizyon",
+  "starterItemVacuumCleaner": "Elektrikli süpürge",
+  "starterItemIron": "Ütü",
+  "starterItemMicrowave": "Mikrodalga fırın",
+  "starterItemTeaMachine": "Çay makinesi",
+  "starterItemCoffeeMachine": "Kahve makinesi",
+  "starterItemBlenderSet": "Blender seti",
+  "starterItemToaster": "Tost makinesi",
+  "starterItemKettle": "Su ısıtıcısı",
+  "starterItemHairDryer": "Saç kurutma makinesi",
+  "starterItemTablecloth": "Masa örtüsü",
+  "starterItemKitchenTowelSet": "Mutfak havlusu seti",
+  "starterItemCushion": "Kırlent",
+  "starterItemSofaCover": "Koltuk örtüsü",
+  "starterItemLaceSet": "Dantel takımı",
+  "starterItemPrayerRug": "Seccade",
+  "starterItemDoorMat": "Kapı paspası",
+  "starterItemSheerCurtain": "Tül perde",
+  "starterListTitle": "Hazır çeyiz listesi",
+  "starterListOpen": "Hazır listeden ekle",
+  "starterListSelectAll": "Tümünü seç",
+  "starterListClearAll": "Seçimi kaldır",
+  "starterListAlreadyAdded": "Listende var",
+  "starterListAddSelected": "{count, plural, =0{Eşya seçin} other{{count} eşyayı ekle}}",
+  "@starterListAddSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "starterListAdded": "{count, plural, other{{count} eşya eklendi.}}",
+  "@starterListAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "starterListAllAdded": "Hazır listedeki tüm eşyalar zaten listende."
 }

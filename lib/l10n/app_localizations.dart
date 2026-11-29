@@ -567,6 +567,456 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ödenen {spent} · Planlanan {planned}'**
   String budgetCategoryAmounts(String spent, String planned);
+
+  /// No description provided for @starterItemCookwareSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tencere seti'**
+  String get starterItemCookwareSet;
+
+  /// No description provided for @starterItemPanSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tava seti'**
+  String get starterItemPanSet;
+
+  /// No description provided for @starterItemPressureCooker.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düdüklü tencere'**
+  String get starterItemPressureCooker;
+
+  /// No description provided for @starterItemCutlerySet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çatal bıçak kaşık takımı'**
+  String get starterItemCutlerySet;
+
+  /// No description provided for @starterItemDinnerSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yemek takımı'**
+  String get starterItemDinnerSet;
+
+  /// No description provided for @starterItemBreakfastSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kahvaltı takımı'**
+  String get starterItemBreakfastSet;
+
+  /// No description provided for @starterItemTeaSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çay takımı'**
+  String get starterItemTeaSet;
+
+  /// No description provided for @starterItemCoffeeCupSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türk kahvesi fincan takımı'**
+  String get starterItemCoffeeCupSet;
+
+  /// No description provided for @starterItemGlassSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Su bardağı takımı'**
+  String get starterItemGlassSet;
+
+  /// No description provided for @starterItemTeapot.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çaydanlık'**
+  String get starterItemTeapot;
+
+  /// No description provided for @starterItemStorageContainers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saklama kabı seti'**
+  String get starterItemStorageContainers;
+
+  /// No description provided for @starterItemBakingDishSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fırın kabı seti'**
+  String get starterItemBakingDishSet;
+
+  /// No description provided for @starterItemKnifeSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bıçak seti'**
+  String get starterItemKnifeSet;
+
+  /// No description provided for @starterItemCuttingBoard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kesme tahtası'**
+  String get starterItemCuttingBoard;
+
+  /// No description provided for @starterItemSpiceRack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Baharatlık seti'**
+  String get starterItemSpiceRack;
+
+  /// No description provided for @starterItemMattress.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yatak'**
+  String get starterItemMattress;
+
+  /// No description provided for @starterItemBedBase.
+  ///
+  /// In tr, this message translates to:
+  /// **'Baza ve başlık'**
+  String get starterItemBedBase;
+
+  /// No description provided for @starterItemWardrobe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gardırop'**
+  String get starterItemWardrobe;
+
+  /// No description provided for @starterItemDresser.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifonyer'**
+  String get starterItemDresser;
+
+  /// No description provided for @starterItemDuvetCoverSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nevresim takımı'**
+  String get starterItemDuvetCoverSet;
+
+  /// No description provided for @starterItemDuvet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorgan'**
+  String get starterItemDuvet;
+
+  /// No description provided for @starterItemPillow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yastık'**
+  String get starterItemPillow;
+
+  /// No description provided for @starterItemBlanket.
+  ///
+  /// In tr, this message translates to:
+  /// **'Battaniye'**
+  String get starterItemBlanket;
+
+  /// No description provided for @starterItemCoverlet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pike'**
+  String get starterItemCoverlet;
+
+  /// No description provided for @starterItemBedspread.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yatak örtüsü'**
+  String get starterItemBedspread;
+
+  /// No description provided for @starterItemMattressProtector.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alez'**
+  String get starterItemMattressProtector;
+
+  /// No description provided for @starterItemBedsideLamp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gece lambası'**
+  String get starterItemBedsideLamp;
+
+  /// No description provided for @starterItemBathrobeSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bornoz seti'**
+  String get starterItemBathrobeSet;
+
+  /// No description provided for @starterItemTowelSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Havlu seti'**
+  String get starterItemTowelSet;
+
+  /// No description provided for @starterItemBathMatSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Banyo paspası seti'**
+  String get starterItemBathMatSet;
+
+  /// No description provided for @starterItemBathAccessorySet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Banyo aksesuar seti'**
+  String get starterItemBathAccessorySet;
+
+  /// No description provided for @starterItemLaundryBasket.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kirli sepeti'**
+  String get starterItemLaundryBasket;
+
+  /// No description provided for @starterItemBathCabinet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Banyo dolabı'**
+  String get starterItemBathCabinet;
+
+  /// No description provided for @starterItemShowerCurtain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duş perdesi'**
+  String get starterItemShowerCurtain;
+
+  /// No description provided for @starterItemScale.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tartı'**
+  String get starterItemScale;
+
+  /// No description provided for @starterItemSofaSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koltuk takımı'**
+  String get starterItemSofaSet;
+
+  /// No description provided for @starterItemDiningTable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yemek masası ve sandalyeler'**
+  String get starterItemDiningTable;
+
+  /// No description provided for @starterItemCoffeeTableSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sehpa takımı'**
+  String get starterItemCoffeeTableSet;
+
+  /// No description provided for @starterItemTvUnit.
+  ///
+  /// In tr, this message translates to:
+  /// **'TV ünitesi'**
+  String get starterItemTvUnit;
+
+  /// No description provided for @starterItemRug.
+  ///
+  /// In tr, this message translates to:
+  /// **'Halı'**
+  String get starterItemRug;
+
+  /// No description provided for @starterItemChandelier.
+  ///
+  /// In tr, this message translates to:
+  /// **'Avize'**
+  String get starterItemChandelier;
+
+  /// No description provided for @starterItemCurtain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fon perde'**
+  String get starterItemCurtain;
+
+  /// No description provided for @starterItemBookcase.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kitaplık'**
+  String get starterItemBookcase;
+
+  /// No description provided for @starterItemDecor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dekoratif obje'**
+  String get starterItemDecor;
+
+  /// No description provided for @starterItemFridge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buzdolabı'**
+  String get starterItemFridge;
+
+  /// No description provided for @starterItemWashingMachine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çamaşır makinesi'**
+  String get starterItemWashingMachine;
+
+  /// No description provided for @starterItemDishwasher.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bulaşık makinesi'**
+  String get starterItemDishwasher;
+
+  /// No description provided for @starterItemOven.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fırın'**
+  String get starterItemOven;
+
+  /// No description provided for @starterItemHob.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ocak'**
+  String get starterItemHob;
+
+  /// No description provided for @starterItemTelevision.
+  ///
+  /// In tr, this message translates to:
+  /// **'Televizyon'**
+  String get starterItemTelevision;
+
+  /// No description provided for @starterItemVacuumCleaner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Elektrikli süpürge'**
+  String get starterItemVacuumCleaner;
+
+  /// No description provided for @starterItemIron.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ütü'**
+  String get starterItemIron;
+
+  /// No description provided for @starterItemMicrowave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrodalga fırın'**
+  String get starterItemMicrowave;
+
+  /// No description provided for @starterItemTeaMachine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çay makinesi'**
+  String get starterItemTeaMachine;
+
+  /// No description provided for @starterItemCoffeeMachine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kahve makinesi'**
+  String get starterItemCoffeeMachine;
+
+  /// No description provided for @starterItemBlenderSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Blender seti'**
+  String get starterItemBlenderSet;
+
+  /// No description provided for @starterItemToaster.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tost makinesi'**
+  String get starterItemToaster;
+
+  /// No description provided for @starterItemKettle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Su ısıtıcısı'**
+  String get starterItemKettle;
+
+  /// No description provided for @starterItemHairDryer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saç kurutma makinesi'**
+  String get starterItemHairDryer;
+
+  /// No description provided for @starterItemTablecloth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Masa örtüsü'**
+  String get starterItemTablecloth;
+
+  /// No description provided for @starterItemKitchenTowelSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mutfak havlusu seti'**
+  String get starterItemKitchenTowelSet;
+
+  /// No description provided for @starterItemCushion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kırlent'**
+  String get starterItemCushion;
+
+  /// No description provided for @starterItemSofaCover.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koltuk örtüsü'**
+  String get starterItemSofaCover;
+
+  /// No description provided for @starterItemLaceSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dantel takımı'**
+  String get starterItemLaceSet;
+
+  /// No description provided for @starterItemPrayerRug.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seccade'**
+  String get starterItemPrayerRug;
+
+  /// No description provided for @starterItemDoorMat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapı paspası'**
+  String get starterItemDoorMat;
+
+  /// No description provided for @starterItemSheerCurtain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tül perde'**
+  String get starterItemSheerCurtain;
+
+  /// No description provided for @starterListTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır çeyiz listesi'**
+  String get starterListTitle;
+
+  /// No description provided for @starterListOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır listeden ekle'**
+  String get starterListOpen;
+
+  /// No description provided for @starterListSelectAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümünü seç'**
+  String get starterListSelectAll;
+
+  /// No description provided for @starterListClearAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçimi kaldır'**
+  String get starterListClearAll;
+
+  /// No description provided for @starterListAlreadyAdded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Listende var'**
+  String get starterListAlreadyAdded;
+
+  /// No description provided for @starterListAddSelected.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Eşya seçin} other{{count} eşyayı ekle}}'**
+  String starterListAddSelected(int count);
+
+  /// No description provided for @starterListAdded.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} eşya eklendi.}}'**
+  String starterListAdded(int count);
+
+  /// No description provided for @starterListAllAdded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır listedeki tüm eşyalar zaten listende.'**
+  String get starterListAllAdded;
 }
 
 class _AppLocalizationsDelegate

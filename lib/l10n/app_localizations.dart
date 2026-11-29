@@ -1017,6 +1017,54 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hazır listedeki tüm eşyalar zaten listende.'**
   String get starterListAllAdded;
+
+  /// No description provided for @priceSearchButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'En ucuzunu bul'**
+  String get priceSearchButton;
+
+  /// No description provided for @priceSearchTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{name}\" için fiyat karşılaştır'**
+  String priceSearchTitle(String name);
+
+  /// No description provided for @priceSearchHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçtiğiniz sitede arama tarayıcıda açılır.'**
+  String get priceSearchHint;
+
+  /// No description provided for @priceSearchFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı açılamadı.'**
+  String get priceSearchFailed;
+
+  /// No description provided for @siteAkakce.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akakçe'**
+  String get siteAkakce;
+
+  /// No description provided for @siteCimri.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cimri'**
+  String get siteCimri;
+
+  /// No description provided for @siteTrendyol.
+  ///
+  /// In tr, this message translates to:
+  /// **'Trendyol'**
+  String get siteTrendyol;
+
+  /// No description provided for @siteHepsiburada.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsiburada'**
+  String get siteHepsiburada;
 }
 
 class _AppLocalizationsDelegate

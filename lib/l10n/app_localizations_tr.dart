@@ -528,4 +528,30 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get starterListAllAdded =>
       'Hazır listedeki tüm eşyalar zaten listende.';
+
+  @override
+  String get priceSearchButton => 'En ucuzunu bul';
+
+  @override
+  String priceSearchTitle(String name) {
+    return '\"$name\" için fiyat karşılaştır';
+  }
+
+  @override
+  String get priceSearchHint => 'Seçtiğiniz sitede arama tarayıcıda açılır.';
+
+  @override
+  String get priceSearchFailed => 'Bağlantı açılamadı.';
+
+  @override
+  String get siteAkakce => 'Akakçe';
+
+  @override
+  String get siteCimri => 'Cimri';
+
+  @override
+  String get siteTrendyol => 'Trendyol';
+
+  @override
+  String get siteHepsiburada => 'Hepsiburada';
 }

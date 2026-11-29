@@ -267,5 +267,20 @@
       }
     }
   },
-  "starterListAllAdded": "Hazır listedeki tüm eşyalar zaten listende."
+  "starterListAllAdded": "Hazır listedeki tüm eşyalar zaten listende.",
+  "priceSearchButton": "En ucuzunu bul",
+  "priceSearchTitle": "\"{name}\" için fiyat karşılaştır",
+  "@priceSearchTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "priceSearchHint": "Seçtiğiniz sitede arama tarayıcıda açılır.",
+  "priceSearchFailed": "Bağlantı açılamadı.",
+  "siteAkakce": "Akakçe",
+  "siteCimri": "Cimri",
+  "siteTrendyol": "Trendyol",
+  "siteHepsiburada": "Hepsiburada"
 }
